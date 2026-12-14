@@ -5,6 +5,7 @@ import gsap from 'gsap'
 import { useI18n } from '../../hooks/useI18n'
 import { CARD, geometryOf } from './builders'
 import { useHotspot } from './hotspot'
+import { MC_TYPES, modelOf, onSkinLoaded } from './minecraft'
 import { STOPS } from './stops'
 import { backOut, hinge, revealT, rise } from './reveal'
 import { STATION_S } from './track'
@@ -17,6 +18,35 @@ const noRaycast = () => null
 const HIT = new THREE.BoxGeometry(1, 1, 1)
 const TAU = Math.PI * 2
 const sin = Math.sin
+const mix = (a, b, k) => a + (b - a) * k
+const smooth = (t) => t * t * (3 - 2 * t)
+
+// The Yeti, a boss of my Minecraft mod: a two-headed polar bear. Its poses
+// are the game's (YetiClient.setupAnim): the body pivots at the hips, the
+// front paws stay flat, each neck has its own sway. `rear` below zero lifts
+// the front.
+const YETI_NECK = 0.15
+const YETI_YAW = 0.38
+const YETI_JAW = 0.1
+const yetiPose = (m, { rear = 0, frontR = 0, frontL = 0, neckX, neckYaw = [YETI_YAW, YETI_YAW], headX = [0, 0], jaw, stretch = 1 }) => {
+  const p = m.parts
+  p.body.rotation.x = rear
+  p['body/front/right_front_leg'].rotation.x = frontR - rear
+  p['body/front/left_front_leg'].rotation.x = frontL - rear
+  p['body/front/right_front_leg/paw'].rotation.x = -frontR
+  p['body/front/left_front_leg/paw'].rotation.x = -frontL
+  ;['right', 'left'].forEach((name, k) => {
+    const side = k === 0 ? -1 : 1
+    const neck = `body/front/neck_${name}`
+    p[neck].rotation.x = neckX[k] - rear
+    p[neck].rotation.y = -side * neckYaw[k]
+    // The neck's two segments slide apart as it stretches
+    p[`${neck}/seg`].position.z = -stretch
+    p[`${neck}/seg/seg`].position.z = -stretch
+    p[`${neck}/seg/seg/head`].rotation.x = headX[k]
+    p[`${neck}/seg/seg/head/jaw`].rotation.x = jaw[k]
+  })
+}
 
 // Per type: the box that answers the pointer (w, h, d); the moving piece and
 // where it hangs; the click animation, `t` running 0 → 1 from the rest pose
@@ -214,7 +244,7 @@ const TYPES = {
     },
   },
   qr: {
-    hit: [0.9, 0.9, 0.9],
+    hit: [0.8, 1.1, 0.6],
     duration: 1.1,
     pose: (t, g) => {
       g.position.y = sin(t * Math.PI) * 0.4
@@ -222,7 +252,7 @@ const TYPES = {
     },
   },
   pixel: {
-    hit: [1.1, 1.5, 0.8],
+    hit: [1.25, 1.2, 0.6],
     duration: 0.7,
     pose: (t, g) => { g.rotation.z = sin(t * Math.PI * 3) * 0.12 * (1 - t) },
   },
@@ -239,6 +269,37 @@ const TYPES = {
       g.rotation.z = sin(t * TAU) * 0.06 * (1 - t)
     },
   },
+  // Clicked, it roars as in the game: rears up, front paws raised, necks
+  // stretched, both jaws wide open, shaking; then drops back on all fours
+  yeti: {
+    mc: MC_TYPES.yeti,
+    hit: [1.8, 1.7, 2.8],
+    duration: 2.6,
+    pose: (t, g, m) => {
+      const k = t < 0.22 ? smooth(t / 0.22) : t > 0.72 ? smooth((1 - t) / 0.28) : 1
+      const shake = t > 0.25 && t < 0.68 ? sin(t * 140) * 0.05 : 0
+      yetiPose(m, {
+        rear: mix(0, -0.8, k) + shake,
+        frontR: mix(0, -1.3, k),
+        frontL: mix(0, -0.9, k),
+        neckX: [mix(YETI_NECK, -0.6, k), mix(YETI_NECK, -0.5, k)],
+        neckYaw: [mix(YETI_YAW, 0.6, k), mix(YETI_YAW, 0.6, k)],
+        headX: [0.2 * k, 0.3 * k],
+        jaw: [mix(YETI_JAW, 1.05, k), mix(YETI_JAW, 1.05, k)],
+        stretch: mix(1, 3, k),
+      })
+    },
+    // Each head sways at its own pace, the jaws breathe, the body rolls a little
+    idle: (time, g, m) => {
+      const ticks = time * 20
+      yetiPose(m, {
+        rear: 0.02 * sin(ticks * 0.08),
+        neckX: [YETI_NECK + 0.06 * sin(ticks * 0.07), YETI_NECK + 0.06 * sin(ticks * 0.07 + 2.1)],
+        neckYaw: [YETI_YAW + 0.08 * sin(ticks * 0.05), YETI_YAW + 0.08 * sin(ticks * 0.05 + 1.3)],
+        jaw: [YETI_JAW + 0.04 * sin(ticks * 0.1), YETI_JAW + 0.04 * sin(ticks * 0.1 + 1.0)],
+      })
+    },
+  },
 }
 
 const Landmark = ({ def, s, store, coarse, reduceMotion, onAction, onHover, label }) => {
@@ -250,8 +311,12 @@ const Landmark = ({ def, s, store, coarse, reduceMotion, onAction, onHover, labe
   const fresh = useRef(true)
   // Mutable, per landmark: the click tween and what it spins
   const animRef = useRef({ spin: 0, busy: false, t: 0 })
-  const geometry = geometryOf(def.type, def.seed ?? 1)
+  // A model of the Minecraft mod, or a paper prop and its moving piece
+  const mc = spec.mc ? modelOf(spec.mc.name, spec.mc.height) : null
+  const geometry = mc ? null : geometryOf(def.type, def.seed ?? 1)
   const partGeometry = spec.part ? geometryOf(spec.part, def.seed ?? 1) : null
+  // What the poses move besides the whole: the moving piece, or the model's parts
+  const piece = useCallback(() => mc ?? part.current, [mc])
   const lift = def.y ?? 0
 
   const click = useCallback(() => {
@@ -274,26 +339,29 @@ const Landmark = ({ def, s, store, coarse, reduceMotion, onAction, onHover, labe
       duration: spec.duration,
       ease: 'power2.inOut',
       onUpdate: () => {
-        spec.pose(anim.t, inner.current, part.current, anim)
+        spec.pose(anim.t, inner.current, piece(), anim)
         invalidate()
       },
       onComplete: () => {
-        spec.pose(1, inner.current, part.current, anim)
+        spec.pose(1, inner.current, piece(), anim)
         finish()
         invalidate()
       },
     })
-  }, [spec, def, store, reduceMotion, onAction, invalidate])
+  }, [spec, def, store, reduceMotion, onAction, invalidate, piece])
 
   const { stateRef: hot, handlers } = useHotspot({ store, label, coarse, onHover, onClick: click })
 
   // Rest pose, then kill whatever a click left running
   useEffect(() => {
     const anim = animRef.current
-    spec.pose(0, inner.current, part.current, anim)
+    spec.pose(0, inner.current, piece(), anim)
     invalidate()
     return () => gsap.killTweensOf(anim)
-  }, [spec, invalidate])
+  }, [spec, invalidate, piece])
+
+  // A skin arriving is a reason to draw again
+  useEffect(() => (mc ? onSkinLoaded(invalidate) : undefined), [mc, invalidate])
 
   useFrame(() => {
     const anim = animRef.current
@@ -308,13 +376,13 @@ const Landmark = ({ def, s, store, coarse, reduceMotion, onAction, onHover, labe
     o.scale.setScalar(Math.max(1e-4, k * (def.scale ?? 1) * (1 + hot.current.hover * 0.06)))
     o.rotation.x = reduceMotion || def.always ? 0 : hinge(t)
     o.position.y = lift + hot.current.hover * 0.08
-    if (live) spec.idle(store.time, inner.current, part.current, anim, store.delta)
+    if (live) spec.idle(store.time, inner.current, piece(), anim, store.delta)
   })
 
   return (
     <group ref={outer} position={[def.x, lift, -s]} rotation={[0, def.yaw ?? 0, 0, 'YXZ']} {...handlers}>
       <group ref={inner}>
-        <mesh geometry={geometry} material={CARD} castShadow receiveShadow raycast={noRaycast} />
+        {mc ? <primitive object={mc.object} /> : <mesh geometry={geometry} material={CARD} castShadow receiveShadow raycast={noRaycast} />}
         {partGeometry && <mesh ref={part} geometry={partGeometry} material={CARD} position={spec.at} castShadow raycast={noRaycast} />}
         {/* Never drawn, only hit: the raycaster does not care about visibility */}
         <mesh geometry={HIT} visible={false} scale={spec.hit} position={[0, spec.hit[1] / 2 - lift, 0]} />

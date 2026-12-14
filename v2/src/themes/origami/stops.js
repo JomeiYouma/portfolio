@@ -111,7 +111,8 @@ export const STOPS = [
       label: (t, lang) => `${t('origami.landmarks.project')} : ${pick(projects[index].title, lang)}`,
     })),
   },
-  // 03 Games: an arcade row, the neon arch of Neon Horizon behind it, a die
+  // 03 Games: an arcade row, the neon arch of Neon Horizon behind it, a die,
+  // and the Yeti of my Minecraft mod
   {
     deco: [
       deco('tree', -4.3, -2.4, { scale: 0.9, yaw: 1 }),
@@ -130,6 +131,8 @@ export const STOPS = [
         label: (t, lang) => `${t('origami.landmarks.play')} : ${pick(game.title, lang)}`,
       })),
       { id: 'dice', type: 'dice', x: 0.6, ds: 2.6, y: 0.25, yaw: 0.6, action: null, label: () => null },
+      // A boss of my Minecraft mod, its model and skin brought over from the game
+      { id: 'yeti', type: 'yeti', x: -1.1, ds: 1.7, yaw: Math.PI + 0.45, action: null, label: (t) => t('origami.landmarks.yeti') },
     ],
   },
   // 04 Testimonials: three figures around a campfire

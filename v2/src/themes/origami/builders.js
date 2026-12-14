@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js'
 import { PRINT } from './album'
 import { PROPS } from './palette'
@@ -82,8 +83,57 @@ const extrude = (points, depth, hex, o = {}) => {
   return part(geo, hex, o)
 }
 
-const pip = (r, x, y, z, rx = 0) => part(new THREE.BoxGeometry(0.07, 0.02, 0.07), '#2a2118', { r, x, y, z, rx, v: 0 })
 const torus = (rad, tube, seg, hex, o = {}) => part(new THREE.TorusGeometry(rad, tube, 6, seg, o.arc ?? Math.PI * 2), hex, o)
+
+/** Pieces merged, then the whole tilted by `rx` and set at x y z (a phone leaning back on its dock) */
+const tilted = (parts, rx, x = 0, y = 0, z = 0) => merge(parts).rotateX(rx).translate(x, y, z)
+
+/** A sheet of paper with both sides showing: triangles given as [[x, y, z] × 3] */
+const sheet = (triangles, hex, o = {}) => {
+  const points = triangles.flatMap(([a, b, c]) => [...a, ...b, ...c, ...a, ...c, ...b])
+  const geo = new THREE.BufferGeometry()
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(points, 3))
+  return part(geo, hex, o)
+}
+
+/**
+ * A grid of square cells facing +z, `size` wide, centred on x y z, one colour
+ * per character of `rows` (top row first); a key missing from `colours` is a gap
+ */
+const cells = (rows, colours, size, x, y, z, r, depth = 0.012) => {
+  const n = rows[0].length
+  const cell = size / n
+  const parts = []
+  rows.forEach((row, j) => [...row].forEach((key, i) => {
+    if (!colours[key]) return
+    parts.push(part(new THREE.BoxGeometry(cell, cell, depth), colours[key], {
+      r, x: x - size / 2 + (i + 0.5) * cell, y: y + ((rows.length - 1) / 2 - j) * cell, z, v: 0.03,
+    }))
+  }))
+  return parts
+}
+
+/** A QR code of `n` modules a side: the three finder squares, the timing lines, data drawn by `r` */
+const qrRows = (n, r) => {
+  const finder = (i, j) => {
+    for (const [fi, fj] of [[0, 0], [n - 7, 0], [0, n - 7]]) {
+      const a = i - fi
+      const b = j - fj
+      if (a >= -1 && a <= 7 && b >= -1 && b <= 7) {
+        if (a < 0 || a > 6 || b < 0 || b > 6) return 0 // the quiet ring round a finder
+        const ring = Math.min(a, b, 6 - a, 6 - b)
+        return ring === 1 ? 0 : 1
+      }
+    }
+    return null
+  }
+  return Array.from({ length: n }, (_, j) => Array.from({ length: n }, (_, i) => {
+    const f = finder(i, j)
+    if (f !== null) return f ? 'k' : '.'
+    if (i === 6 || j === 6) return (i + j) % 2 ? '.' : 'k'
+    return r() < 0.48 ? 'k' : '.'
+  }).join(''))
+}
 
 /** A rod from a to b in the XY plane (a bicycle frame, a quill) */
 const rod = ([ax, ay], [bx, by], radius, hex, r) => {
@@ -182,16 +232,38 @@ const BUILDERS = {
     box(0.5, 0.06, 0.2, PROPS.stripe, { r, y: 0.72, z: 0.32, v: 0.03 }),
   ]),
   // Centred: the landmark lifts it by half its size
-  dice: (r) => merge([
-    part(new THREE.BoxGeometry(0.5, 0.5, 0.5, 2, 2, 2), PROPS.snow, { r, j: 0.012, v: 0.03 }),
-    pip(r, 0, 0.255, 0),
-    pip(r, -0.13, 0.255, -0.13),
-    pip(r, 0.13, 0.255, 0.13),
-    pip(r, -0.1, 0.1, 0.255, Math.PI / 2),
-    pip(r, 0.1, -0.1, 0.255, Math.PI / 2),
-  ]),
+  // Rounded, a round pip for each point, every face right (opposite faces add up to 7)
+  dice: (r) => {
+    const D = 0.13
+    const FACES = {
+      1: [[0, 0]],
+      2: [[-D, -D], [D, D]],
+      3: [[-D, -D], [0, 0], [D, D]],
+      4: [[-D, -D], [D, -D], [-D, D], [D, D]],
+      5: [[-D, -D], [D, -D], [0, 0], [-D, D], [D, D]],
+      6: [[-D, -D], [-D, 0], [-D, D], [D, -D], [D, 0], [D, D]],
+    }
+    // Which face shows which number: up, down, front, back, right, left
+    const SIDES = [[1, 'y', 1], [6, 'y', -1], [2, 'z', 1], [5, 'z', -1], [3, 'x', 1], [4, 'x', -1]]
+    const parts = [part(new RoundedBoxGeometry(0.5, 0.5, 0.5, 2, 0.07), PROPS.snow, { r, v: 0.02 })]
+    for (const [number, axis, sign] of SIDES) {
+      for (const [u, w] of FACES[number]) {
+        const o = { r, v: 0 }
+        if (axis === 'y') Object.assign(o, { x: u, y: sign * 0.25, z: w })
+        if (axis === 'z') Object.assign(o, { x: u, y: w, z: sign * 0.25, rx: Math.PI / 2 })
+        if (axis === 'x') Object.assign(o, { x: sign * 0.25, y: u, z: w, rz: Math.PI / 2 })
+        parts.push(part(new THREE.CylinderGeometry(0.045, 0.045, 0.014, 10), INK, o))
+      }
+    }
+    return merge(parts)
+  },
   campfire: (r) => merge([
-    ...[0.3, 1.4, 2.5].map((a) => part(new THREE.CylinderGeometry(0.06, 0.075, 0.85, 5), PROPS.bark, { r, rz: Math.PI / 2, ry: a, y: 0.07, j: 0.01 })),
+    // Three logs laid in a star, each on the one before: lain down first, then turned
+    ...[0.3, 1.35, 2.4].map((a, i) => {
+      const log = new THREE.CylinderGeometry(0.065, 0.08, 0.9, 6)
+      log.rotateZ(Math.PI / 2)
+      return part(log, i % 2 ? PROPS.wood : PROPS.bark, { r, ry: a, y: 0.07 + i * 0.05, j: 0.01, v: 0.06 })
+    }),
     ...[0, 1, 2, 3, 4, 5].map((i) => dodeca(0.1, PROPS.rock, { r, x: Math.cos(i * 1.05) * 0.52, z: Math.sin(i * 1.05) * 0.52, y: 0.06, j: 0.03, v: 0.08 })),
   ]),
   flames: (r) => merge([
@@ -219,12 +291,15 @@ const BUILDERS = {
   awning: (r) => merge(
     [0, 1, 2, 3, 4, 5].map((i) => gable(1.4, 0.38, 0.17, i % 2 ? PROPS.stripe : PROPS.snow, { r, z: 0.085 + i * 0.17, v: 0.03 })),
   ),
+  // A folded paper dart, nose toward -z: two wings raised in a V over a keel
   plane: (r) => {
-    const dart = new THREE.ConeGeometry(0.26, 1.0, 3)
-    dart.rotateX(-Math.PI / 2)
-    dart.rotateZ(Math.PI)
-    dart.scale(1.4, 0.5, 1)
-    return part(dart, PROPS.snow, { r, v: 0.04 })
+    const nose = [0, 0.07, -0.5]
+    const tail = [0, 0.07, 0.4]
+    return merge([
+      sheet([[nose, [-0.36, 0.13, 0.4], tail]], PROPS.snow, { r, v: 0.03 }),
+      sheet([[nose, tail, [0.36, 0.13, 0.4]]], PROPS.sail, { r, v: 0.03 }),
+      sheet([[nose, tail, [0, -0.07, 0.34]]], '#d9c9a5', { r, v: 0.02 }),
+    ])
   },
   mailbox: (r) => merge([
     cyl(0.04, 0.05, 0.95, 5, PROPS.wood, { r }),
@@ -362,47 +437,85 @@ const BUILDERS = {
     torus(0.62, 0.035, 20, PROPS.metal, { r, rz: 0.4, y: 0.98, v: 0.03 }),
   ]),
   // The ball spins at its origin
-  globeBall: (r) => merge([
-    ico(0.5, 1, PROPS.water, { r, j: 0.02, v: 0.06 }),
-    ...[[0.42, 0.2, 0.1], [-0.3, 0.3, 0.3], [0.1, -0.35, -0.35], [-0.2, -0.1, 0.45]].map(([x, y, z]) =>
-      dodeca(0.17, PROPS.leaf, { r, x, y, z, j: 0.04, v: 0.08 })),
-  ]),
+  // Land and sea painted on the facets of one ball, ice at the poles
+  globeBall: (r) => {
+    const geo = part(new THREE.IcosahedronGeometry(0.5, 2), PROPS.water, { r, v: 0.04 })
+    const lands = Array.from({ length: 5 }, () => new THREE.Vector3(r() - 0.5, (r() - 0.5) * 1.2, r() - 0.5).normalize())
+    const pos = geo.attributes.position
+    const col = geo.attributes.color
+    const c = new THREE.Vector3()
+    for (let f = 0; f < pos.count; f += 3) {
+      c.set(0, 0, 0)
+      for (let k = 0; k < 3; k++) c.add(new THREE.Vector3().fromBufferAttribute(pos, f + k))
+      c.normalize()
+      const land = lands.some((l) => c.dot(l) > 0.87)
+      const hex = Math.abs(c.y) > 0.86 ? PROPS.snow : land ? (r() < 0.25 ? PROPS.leafDark : PROPS.leaf) : null
+      if (!hex) continue
+      tint.set(hex).offsetHSL(0, 0, (r() - 0.5) * 0.06)
+      for (let k = 0; k < 3; k++) col.setXYZ(f + k, tint.r, tint.g, tint.b)
+    }
+    return geo
+  },
   strata: (r) => merge([
     ...LAYERS.slice(0, 5).map((hex, i) => box(1.2 - i * 0.06, 0.14, 0.8 - i * 0.04, hex, { r, y: i * 0.14, j: 0.015, v: 0.05 })),
-    torus(0.22, 0.06, 14, PROPS.snow, { r, rx: Math.PI / 2, y: 0.76, v: 0.04 }),
-    torus(0.13, 0.05, 12, PROPS.snow, { r, rx: Math.PI / 2, x: 0.06, y: 0.77, v: 0.04 }),
-    torus(0.06, 0.04, 10, PROPS.snow, { r, rx: Math.PI / 2, x: 0.1, y: 0.78, v: 0.04 }),
+    // An ammonite standing on its edge on the top layer, its whorls winding in
+    ...Array.from({ length: 34 }, (_, i) => {
+      const step = 0.38
+      const at = (k) => {
+        const radius = 0.3 * Math.exp(-0.16 * k * step)
+        return [Math.sin(k * step) * radius, -Math.cos(k * step) * radius]
+      }
+      const [ax, ay] = at(i)
+      const [bx, by] = at(i + 1)
+      const tube = 0.3 * Math.exp(-0.16 * i * step) * 0.3 + 0.01
+      const rib = new THREE.CylinderGeometry(tube, tube, Math.hypot(bx - ax, by - ay) * 1.2, 7)
+      rib.rotateZ(Math.atan2(by - ay, bx - ax) - Math.PI / 2)
+      return part(rib, i % 2 ? PROPS.snow : '#d9bf8f', { r, x: (ax + bx) / 2, y: 0.7 + 0.3 + (ay + by) / 2, z: (ax + bx) * 0.02, v: 0.03 })
+    }),
   ]),
+  // A phone leaning back on a wooden dock, a QR code on its screen
   qr: (r) => {
-    const parts = [box(0.7, 0.7, 0.7, PROPS.snow, { r, j: 0.006, v: 0.02 })]
-    for (let i = 0; i < 7; i++) {
-      for (let j = 0; j < 7; j++) {
-        const corner = (i < 3 || i > 3) && (j < 3 || j > 3) && (i < 3 || j < 3)
-        const on = corner ? (i === 1 && j === 1) || i === 0 || i === 2 || j === 0 || j === 2 || (i > 3 && j < 3 && (i === 4 || i === 6 || j === 0 || j === 2)) : r() < 0.45
-        if (!on) continue
-        parts.push(part(new THREE.BoxGeometry(0.08, 0.01, 0.08), INK, { r, x: -0.27 + i * 0.09, y: 0.705, z: -0.27 + j * 0.09, v: 0 }))
-        parts.push(part(new THREE.BoxGeometry(0.08, 0.08, 0.01), INK, { r, x: -0.27 + i * 0.09, y: 0.08 + j * 0.09, z: 0.355, v: 0 }))
-      }
-    }
-    return merge(parts)
-  },
-  pixel: (r) => {
-    const palette = [PROPS.roof, PROPS.gold, PROPS.water, PROPS.leaf, INK, PROPS.stripe]
-    const parts = [
-      rod([-0.45, 0], [-0.15, 1.3], 0.025, PROPS.wood, r),
-      rod([0.45, 0], [0.15, 1.3], 0.025, PROPS.wood, r),
-      part(new THREE.CylinderGeometry(0.025, 0.025, 1.3, 5), PROPS.wood, { r, rx: 0.35, y: 0.65, z: -0.2, v: 0.03 }),
-      part(new THREE.BoxGeometry(0.9, 0.9, 0.04), PROPS.snow, { r, rx: -0.1, y: 0.85, z: 0.02, v: 0.02 }),
+    const phone = [
+      box(0.5, 0.92, 0.06, '#38404c', { r, v: 0.04 }),
+      box(0.44, 0.8, 0.01, PROPS.snow, { r, y: 0.06, z: 0.031, v: 0.01 }),
+      box(0.1, 0.018, 0.01, INK, { r, y: 0.88, z: 0.031, v: 0 }),
+      ...cells(qrRows(21, r), { k: INK }, 0.38, 0, 0.5, 0.04, r, 0.008),
     ]
-    for (let i = 0; i < 6; i++) {
-      for (let j = 0; j < 6; j++) {
-        if (r() < 0.3) continue
-        parts.push(part(new THREE.BoxGeometry(0.12, 0.12, 0.01), palette[Math.floor(r() * palette.length)], {
-          r, rx: -0.1, x: -0.3 + i * 0.12, y: 0.55 + j * 0.12 + (0.5 + 0.3 * j) * 0.0, z: 0.045 + j * 0.012, v: 0.05,
-        }))
-      }
+    return merge([
+      box(0.6, 0.09, 0.42, PROPS.wood, { r, j: 0.008, v: 0.05 }),
+      box(0.6, 0.06, 0.06, PROPS.bark, { r, y: 0.09, z: 0.15, v: 0.04 }),
+      tilted(phone, -0.22, 0, 0.07, 0.04),
+    ])
+  },
+  // A cream monitor on its stand, a landscape in pixel art on the screen
+  pixel: (r) => {
+    const ART = [
+      'SSSSSSSSSSSSSSSS',
+      'SSSWWSSSSSSSSYYS',
+      'SSWWWWSSSSSSSYYS',
+      'ssssssssssssssss',
+      'ssssswssssssssss',
+      'sssswmmssswsssss',
+      'sssmmmmmsmmmssss',
+      'ssmmmMmmmmmMmsss',
+      'GgGGgggGGgGGGgGg',
+      'gggggGggggggGggg',
+    ]
+    const colours = {
+      S: PROPS.water, s: '#a9c8dc', W: PROPS.snow, Y: PROPS.gold, w: PROPS.snow,
+      m: PROPS.mountain, M: '#7d725f', G: PROPS.leaf, g: PROPS.leafDark,
     }
-    return merge(parts)
+    const screen = [
+      box(1.12, 0.78, 0.1, PROPS.sail, { r, j: 0.004, v: 0.03 }),
+      box(1.0, 0.64, 0.01, INK, { r, y: 0.08, z: 0.05, v: 0 }),
+      ...cells(ART, colours, 0.96, 0, 0.4, 0.058, r),
+      box(0.12, 0.03, 0.01, PROPS.stripe, { r, x: 0.42, y: 0.025, z: 0.052, v: 0 }),
+    ]
+    return merge([
+      box(0.56, 0.05, 0.36, PROPS.sail, { r, v: 0.03 }),
+      box(0.1, 0.36, 0.06, PROPS.metal, { r, y: 0.05, z: -0.04, v: 0.04 }),
+      tilted(screen, -0.08, 0, 0.32, 0),
+    ])
   },
   neon: (r) => merge([
     torus(0.75, 0.05, 20, '#ff5fd2', { r, y: 1.0, arc: Math.PI, v: 0.05 }),
