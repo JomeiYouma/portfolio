@@ -309,6 +309,83 @@ const BUILDERS = {
   // Pivots at its foot
   flag: (r) => box(0.05, 0.28, 0.03, PROPS.gold, { r, v: 0.03 }),
 
+  // ─── Scenery that fills the stops ────────────────────────────────────────
+  // Two staves bulging at the waist, two iron hoops, a lid
+  barrel: (r) => merge([
+    cyl(0.22, 0.18, 0.25, 8, PROPS.wood, { r, j: 0.008, v: 0.07 }),
+    cyl(0.18, 0.22, 0.25, 8, PROPS.wood, { r, y: 0.25, j: 0.008, v: 0.07 }),
+    cyl(0.205, 0.205, 0.04, 8, PROPS.metal, { r, y: 0.08, v: 0.03 }),
+    cyl(0.205, 0.205, 0.04, 8, PROPS.metal, { r, y: 0.38, v: 0.03 }),
+    cyl(0.18, 0.18, 0.02, 8, PROPS.bark, { r, y: 0.5, v: 0.04 }),
+  ]),
+  sack: (r) => merge([
+    dodeca(0.22, PROPS.burlap, { r, y: 0.17, sy: 0.8, j: 0.04, v: 0.06 }),
+    cyl(0.05, 0.1, 0.12, 5, PROPS.burlap, { r, y: 0.28, v: 0.05 }),
+    cyl(0.06, 0.06, 0.03, 5, PROPS.bark, { r, y: 0.37 }),
+    cone(0.08, 0.08, 5, PROPS.burlap, { r, y: 0.39, v: 0.05 }),
+  ]),
+  // A market handcart, shafts toward -x, loaded with a crate and produce
+  cart: (r) => merge([
+    box(0.9, 0.06, 0.56, PROPS.wood, { r, y: 0.3, v: 0.06 }),
+    ...[-0.26, 0.26].map((z) => box(0.9, 0.16, 0.04, PROPS.wood, { r, y: 0.36, z, v: 0.06 })),
+    ...[-0.43, 0.43].map((x) => box(0.04, 0.16, 0.56, PROPS.wood, { r, x, y: 0.36, v: 0.06 })),
+    ...[-0.32, 0.32].map((z) => part(new THREE.CylinderGeometry(0.24, 0.24, 0.05, 10), PROPS.bark, { r, rx: Math.PI / 2, x: 0.08, y: 0.24, z, v: 0.05 })),
+    ...[-0.2, 0.2].map((z) => part(new THREE.BoxGeometry(0.75, 0.04, 0.04), PROPS.wood, { r, rz: -0.28, x: -0.78, y: 0.22, z, v: 0.04 })),
+    box(0.3, 0.26, 0.3, PROPS.wood, { r, x: 0.2, y: 0.33, j: 0.01, v: 0.08 }),
+    ...[[-0.2, -0.1], [-0.08, 0.1], [-0.25, 0.12], [-0.12, -0.05]].map(([x, z], i) =>
+      ico(0.08, 0, i % 2 ? PROPS.leaf : PROPS.roof, { r, x, y: 0.42, z, j: 0.01, v: 0.06 })),
+  ]),
+  // A stone well under a little roof, its bucket hanging from the beam
+  well: (r) => merge([
+    cyl(0.42, 0.45, 0.42, 10, PROPS.rock, { r, j: 0.02, v: 0.08 }),
+    cyl(0.34, 0.34, 0.02, 10, PROPS.water, { r, y: 0.39, v: 0.03 }),
+    ...[-0.38, 0.38].map((x) => box(0.06, 0.9, 0.06, PROPS.wood, { r, x, y: 0.35, v: 0.05 })),
+    part(new THREE.CylinderGeometry(0.035, 0.035, 0.82, 6), PROPS.bark, { r, rz: Math.PI / 2, y: 1.05 }),
+    gable(1.0, 0.38, 0.75, PROPS.roof, { r, y: 1.22, j: 0.012, v: 0.06 }),
+    cyl(0.008, 0.008, 0.22, 4, INK, { r, y: 0.82, v: 0 }),
+    cyl(0.08, 0.065, 0.12, 6, PROPS.wood, { r, y: 0.7, v: 0.05 }),
+  ]),
+  // Canvas pitched along z, its door toward +z, a pennant on the ridge
+  tent: (r) => merge([
+    gable(1.1, 0.85, 1.2, PROPS.canvas, { r, j: 0.015, v: 0.05 }),
+    extrude([[-0.2, 0], [0.2, 0], [0, 0.5]], 0.02, PROPS.door, { r, z: 0.6, v: 0.03 }),
+    cyl(0.015, 0.015, 0.4, 4, PROPS.bark, { r, y: 0.82, z: 0.58 }),
+    extrude([[0, 0], [0.22, 0.06], [0, 0.12]], 0.01, PROPS.stripe, { r, y: 1.08, z: 0.58, v: 0.03 }),
+  ]),
+  // A log to sit on by the fire, its cut ends pale
+  log: (r) => merge([
+    part(new THREE.CylinderGeometry(0.13, 0.14, 1.0, 7), PROPS.bark, { r, rz: Math.PI / 2, y: 0.13, j: 0.01, v: 0.06 }),
+    ...[-0.505, 0.505].map((x) => part(new THREE.CylinderGeometry(0.115, 0.115, 0.02, 7), PROPS.wood, { r, rz: Math.PI / 2, x, y: 0.13, v: 0.03 })),
+  ]),
+  // A stump with an axe bitten into it
+  stump: (r) => merge([
+    cyl(0.2, 0.25, 0.3, 7, PROPS.bark, { r, j: 0.015, v: 0.06 }),
+    cyl(0.19, 0.19, 0.02, 7, PROPS.wood, { r, y: 0.3, v: 0.03 }),
+    part(new THREE.CylinderGeometry(0.022, 0.022, 0.6, 5), PROPS.wood, { r, rz: -0.5, x: 0.15, y: 0.58, v: 0.03 }),
+    part(new THREE.BoxGeometry(0.2, 0.12, 0.03), PROPS.metal, { r, rz: -0.5, x: 0.03, y: 0.36, v: 0.03 }),
+  ]),
+  // Firewood stacked three high
+  woodpile: (r) => merge(
+    [[-0.17, 0.09], [0.17, 0.09], [0, 0.25], [-0.34, 0.09]].map(([x, y], i) => merge([
+      part(new THREE.CylinderGeometry(0.09, 0.09, 0.7, 6), PROPS.bark, { r, rx: Math.PI / 2, x, y, z: (i % 2) * 0.05, j: 0.008, v: 0.06 }),
+      part(new THREE.CylinderGeometry(0.08, 0.08, 0.02, 6), PROPS.wood, { r, rx: Math.PI / 2, x, y, z: 0.36 + (i % 2) * 0.05, v: 0.03 }),
+    ])),
+  ),
+  bench: (r) => merge([
+    box(0.9, 0.05, 0.28, PROPS.wood, { r, y: 0.28, v: 0.05 }),
+    box(0.9, 0.22, 0.04, PROPS.wood, { r, y: 0.4, z: -0.13, v: 0.05 }),
+    ...[[-0.38, -0.1], [0.38, -0.1], [-0.38, 0.1], [0.38, 0.1]].map(([x, z]) => box(0.05, 0.28, 0.05, PROPS.bark, { r, x, z })),
+  ]),
+  // Where the letters fly from: a round dovecote, its pigeonholes on every side
+  dovecote: (r) => merge([
+    cyl(0.32, 0.36, 1.0, 8, PROPS.wall, { r, j: 0.01, v: 0.04 }),
+    cyl(0.36, 0.36, 0.05, 8, PROPS.wood, { r, y: 0.62, v: 0.04 }),
+    cone(0.46, 0.55, 8, PROPS.roof, { r, y: 1.0, j: 0.01, v: 0.05 }),
+    ...[0, 1, 2, 3].map((i) => part(new THREE.BoxGeometry(0.1, 0.12, 0.04), PROPS.door, {
+      r, ry: (i * Math.PI) / 2, x: Math.sin((i * Math.PI) / 2) * 0.33, y: 0.8, z: Math.cos((i * Math.PI) / 2) * 0.33, v: 0.03,
+    })),
+  ]),
+
   // ─── On the desk ─────────────────────────────────────────────────────────
   pencil: (r) => merge([
     part(new THREE.CylinderGeometry(0.06, 0.06, 1.3, 6), PROPS.gold, { r, rz: Math.PI / 2, y: 0.06, v: 0.03 }),
