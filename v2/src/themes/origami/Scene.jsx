@@ -10,6 +10,7 @@ import Props from './Props'
 import Road from './Road'
 import { geometryOf } from './builders'
 import { clearanceReport } from './clearance'
+import { MC_TYPES, modelOf } from './minecraft'
 import { EYE, FOV, FOV_PORTRAIT, legAt, smoother } from './track'
 
 // How far the pointer turns the head: a hint of depth, no more
@@ -139,6 +140,10 @@ const Lamp = ({ store, lowPerf }) => {
 
 // Extent of a prop for the clearance check: { h, y0, r } at scale 1
 const sizeOf = (type, seed) => {
+  if (MC_TYPES[type]) {
+    const { size } = modelOf(MC_TYPES[type].name, MC_TYPES[type].height)
+    return { h: size.y, y0: 0, r: Math.max(size.x, size.z) / 2 }
+  }
   const geometry = geometryOf(type, seed)
   if (!geometry.boundingBox) geometry.computeBoundingBox()
   const box = geometry.boundingBox
