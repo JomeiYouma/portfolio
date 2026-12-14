@@ -418,6 +418,234 @@
         }
     },
     {
+        "id": 23,
+        "title": {
+            "en": "RENEWPROOF",
+            "fr": "RENEWPROOF"
+        },
+        "type": {
+            "en": "CERTIFICATE & DOMAIN MONITORING SAAS",
+            "fr": "SAAS DE SURVEILLANCE TLS ET DOMAINES"
+        },
+        "description": {
+            "en": "A monitoring service for web agencies and hosting providers that look after dozens of client domains. It reads the TLS certificate served by every IPv4 and IPv6 address behind a hostname, so a renewal deployed on one server but not on another is caught, and it tracks domain expiry through RDAP and DNS changes confirmed twice. Alerts go out by e-mail or webhook, in French or English.",
+            "fr": "Un service de surveillance pour les agences web et les infogéreurs qui gèrent des dizaines de domaines clients. Il lit le certificat TLS servi par chaque adresse IPv4 et IPv6 d'un nom d'hôte, ce qui repère un renouvellement déployé sur un serveur mais pas sur l'autre, et suit l'expiration des domaines par RDAP ainsi que les changements DNS confirmés deux fois. Les alertes partent par e-mail ou webhook, en français ou en anglais."
+        },
+        "tech": "TYPESCRIPT - NODE.JS - HONO - SQLITE - DOCKER",
+        "context": "Personal Project | Solo",
+        "image": "renewproof.webp",
+        "imagePortrait": "renewproof-portrait.webp",
+        "imageSquare": "renewproof-square.webp",
+        "link": "",
+        "year": "2026",
+        "role": {
+            "en": "Solo developer: product, back-end and deployment",
+            "fr": "Développeur solo : produit, back-end et déploiement"
+        },
+        "highlights": {
+            "en": [
+                "Free checker without an account, magic-link sign-in and read-only client reports shared by a revocable link.",
+                "Typed translations: the French dictionary has the type of the English one, so a missing key fails type-checking.",
+                "Four runtime dependencies, unprivileged containers behind Caddy, and 45 unit tests run in CI."
+            ],
+            "fr": [
+                "Vérificateur gratuit sans compte, connexion par lien magique et rapports clients en lecture seule partagés par un lien révocable.",
+                "Traductions typées : le dictionnaire français a le type du dictionnaire anglais, une clé manquante fait échouer la vérification des types.",
+                "Quatre dépendances d'exécution, conteneurs sans privilèges derrière Caddy, et 45 tests unitaires lancés en CI."
+            ]
+        }
+    },
+    {
+        "id": 24,
+        "title": {
+            "en": "A SMALL TOWER DEFENSE",
+            "fr": "A SMALL TOWER DEFENSE"
+        },
+        "type": {
+            "en": "ROBLOX TOWER DEFENSE RPG",
+            "fr": "TOWER DEFENSE RPG SUR ROBLOX"
+        },
+        "description": {
+            "en": "A Roblox game in development that mixes unit collection, tower defense and RPG progression in a dark medieval fantasy world. Written from scratch in strict Luau, it is server-authoritative: the client only sends intentions, the server validates combat, economy and rewards. All content lives in data registries, so a new unit, monster or stage is one more entry, not a change to the screens.",
+            "fr": "Un jeu Roblox en développement qui mêle collection d'unités, tower defense et progression RPG dans un univers de fantasy médiévale sombre. Écrit de zéro en Luau strict, il repose sur un serveur autoritaire : le client n'envoie que des intentions, le serveur valide le combat, l'économie et les récompenses. Tout le contenu vit dans des registres de données : une nouvelle unité, un monstre ou un niveau est une entrée de plus, sans toucher aux écrans."
+        },
+        "tech": "LUAU - ROBLOX STUDIO - ROJO - WALLY - NODE.JS",
+        "context": "Personal Project | Solo",
+        "image": "a-small-tower-defense.webp",
+        "imagePortrait": "a-small-tower-defense-portrait.webp",
+        "imageSquare": "a-small-tower-defense-square.webp",
+        "link": "",
+        "year": "2026",
+        "role": {
+            "en": "Solo game developer: gameplay systems, data and tools",
+            "fr": "Développeur de jeu solo : systèmes de jeu, données et outils"
+        },
+        "highlights": {
+            "en": [
+                "Wave combat with paths, elements, armour, area damage and grid placement, plus cooperative matchmaking.",
+                "Unit collection, gacha, evolutions, equipment with random stats, quests, a battle pass and a skill tree.",
+                "Local Node.js tools: a content back office over the 39 data registries and a path editor for enemy routes."
+            ],
+            "fr": [
+                "Combat par vagues avec chemins, éléments, armure, dégâts de zone et placement sur grille, plus un matchmaking coopératif.",
+                "Collection d'unités, gacha, évolutions, équipement à statistiques aléatoires, quêtes, battle pass et arbre de compétences.",
+                "Outils locaux en Node.js : un back-office de contenu sur les 39 registres de données et un éditeur de tracé des voies ennemies."
+            ]
+        }
+    },
+    {
+        "id": 25,
+        "title": {
+            "en": "PHYSICS & CHEMISTRY COURSES",
+            "fr": "COURS DE PHYSIQUE-CHIMIE"
+        },
+        "type": {
+            "en": "CLIENT WEBSITE & NO-CODE BACK-OFFICE",
+            "fr": "SITE CLIENT & BACK-OFFICE SANS CODE"
+        },
+        "description": {
+            "en": "A password-protected course site for a secondary-school physics and chemistry teacher. Students open their level, then its themes, courses, practicals and tests with their documents. The teacher runs everything from a no-code back-office: levels, themes, courses shared between several themes, file uploads, scheduled publication and the site's colour palette.",
+            "fr": "Un site de cours protégé par mot de passe pour un professeur de physique-chimie de collège et lycée. Les élèves ouvrent leur niveau, puis ses thèmes, cours, TP et devoirs avec leurs documents. Le professeur gère tout depuis un back-office sans code : niveaux, thèmes, cours partagés entre plusieurs thèmes, dépôt de fichiers, publication programmée et palette de couleurs du site."
+        },
+        "tech": "NEXT.JS 16 - TYPESCRIPT - POSTGRESQL - DRIZZLE - VERCEL BLOB",
+        "context": "Client Project | Solo",
+        "image": "physique-chimie.webp",
+        "imagePortrait": "physique-chimie-portrait.webp",
+        "imageSquare": "physique-chimie-square.webp",
+        "link": "",
+        "year": "2026",
+        "role": {
+            "en": "Solo full-stack developer for a client",
+            "fr": "Développeur full-stack solo pour un client"
+        },
+        "highlights": {
+            "en": [
+                "Scheduled publication evaluated on every read, without a cron job, in the Paris time zone with daylight-saving changes covered by tests.",
+                "Rich text stored as validated JSON and rendered to a short list of tags: no raw HTML anywhere, so no XSS surface.",
+                "Four palettes whose WCAG contrast ratios are computed by the test suite, plus Playwright end-to-end and accessibility tests."
+            ],
+            "fr": [
+                "Publication programmée évaluée à chaque lecture, sans tâche planifiée, à l'heure de Paris avec les changements d'heure couverts par les tests.",
+                "Texte riche stocké en JSON validé et rendu avec une courte liste de balises : aucun HTML brut, donc aucune surface XSS.",
+                "Quatre palettes dont les contrastes WCAG sont calculés par la suite de tests, plus des tests de bout en bout et d'accessibilité avec Playwright."
+            ]
+        }
+    },
+    {
+        "id": 26,
+        "title": {
+            "en": "COCKPIT",
+            "fr": "COCKPIT"
+        },
+        "type": {
+            "en": "SELF-HOSTED PERSONAL HUB",
+            "fr": "HUB PERSONNEL AUTO-HÉBERGÉ"
+        },
+        "description": {
+            "en": "A self-hosted personal hub for freelance work: contacts, organisations, projects, interactions and tasks, with a unified inbox, a calendar, notes and documents, reachable from any device. It started as a fork of the internal CRM of Atelier 21 and is being refocused on a single user. Work in progress.",
+            "fr": "Un hub personnel auto-hébergé pour l'activité freelance : contacts, organisations, projets, interactions et tâches, avec une inbox unifiée, un calendrier, des notes et des documents, accessible depuis n'importe quel appareil. Né d'un fork du CRM interne de l'Atelier 21, il est recentré sur un usage personnel. Projet en cours."
+        },
+        "tech": "TYPESCRIPT - EXPRESS - POSTGRESQL - REACT - TANSTACK QUERY",
+        "context": "Personal Project | Solo",
+        "image": "cockpit.webp",
+        "imagePortrait": "cockpit-portrait.webp",
+        "imageSquare": "cockpit-square.webp",
+        "link": "https://github.com/JomeiYouma/Cockpit",
+        "year": "2026",
+        "role": {
+            "en": "Solo full-stack developer",
+            "fr": "Développeur full-stack solo"
+        },
+        "highlights": {
+            "en": [
+                "Unified inbox fed by Gmail and IMAP accounts, Discord and WhatsApp, with Google Calendar, Notion and Vaultwarden integrations.",
+                "Three-layer Express API (routes, services, repositories) with Zod validation, Pino logging and an audit log of sensitive actions.",
+                "Email and password sign-in with argon2id, sessions stored in PostgreSQL and OAuth tokens encrypted with AES-256-GCM."
+            ],
+            "fr": [
+                "Inbox unifiée alimentée par des comptes Gmail et IMAP, Discord et WhatsApp, avec intégrations Google Agenda, Notion et Vaultwarden.",
+                "API Express en trois couches (routes, services, repositories) avec validation Zod, journaux Pino et historique des actions sensibles.",
+                "Connexion par e-mail et mot de passe en argon2id, sessions stockées dans PostgreSQL et jetons OAuth chiffrés en AES-256-GCM."
+            ]
+        }
+    },
+    {
+        "id": 27,
+        "title": {
+            "en": "BRAINLINK PARTY",
+            "fr": "BRAINLINK PARTY"
+        },
+        "type": {
+            "en": "PARTY GAME PROTOTYPE",
+            "fr": "PROTOTYPE DE JEU D'AMBIANCE"
+        },
+        "description": {
+            "en": "A browser prototype of a word-association party game for groups of three to twelve friends. Each round, a player sees someone's name and a category and writes what that person makes them think of; the associations are then shown anonymously and everyone guesses who they are about. Lobby, timer, three game modes and scoring work on one device; online play is not built yet.",
+            "fr": "Un prototype de jeu d'ambiance par associations d'idées, dans le navigateur, pour des groupes de trois à douze amis. À chaque manche, un joueur voit le nom d'un autre et une catégorie, et écrit ce que cette personne lui évoque ; les associations s'affichent ensuite anonymement et chacun devine de qui elles parlent. Salon, minuteur, trois modes de jeu et score fonctionnent sur un seul appareil ; le jeu en ligne n'est pas encore construit."
+        },
+        "tech": "HTML - TAILWIND CSS - JAVASCRIPT - LUCIDE",
+        "context": "Personal Project | Solo",
+        "image": "teamtrip.webp",
+        "imagePortrait": "teamtrip-portrait.webp",
+        "imageSquare": "teamtrip-square.webp",
+        "link": "https://github.com/JomeiYouma/TeamTrip",
+        "year": "2026",
+        "role": {
+            "en": "Solo designer & front-end developer",
+            "fr": "Designer & développeur front-end solo"
+        },
+        "highlights": {
+            "en": [
+                "A game gets a four-character code; the host picks the mode, the categories, the time per round and the number of rounds.",
+                "Twelve categories, from colours and animals to music and places, each with a hint.",
+                "Ten points per correct guess, a bonus when several players think alike, and a final ranking."
+            ],
+            "fr": [
+                "Chaque partie reçoit un code à quatre caractères ; l'hôte choisit le mode, les catégories, le temps par manche et le nombre de manches.",
+                "Douze catégories, des couleurs aux animaux en passant par la musique et les lieux, chacune avec un indice.",
+                "Dix points par bonne réponse, un bonus quand plusieurs joueurs pensent pareil, et un classement final."
+            ]
+        }
+    },
+    {
+        "id": 28,
+        "title": {
+            "en": "SONDAGEX",
+            "fr": "SONDAGEX"
+        },
+        "type": {
+            "en": "POLLING WEB APP",
+            "fr": "APPLICATION DE SONDAGE"
+        },
+        "description": {
+            "en": "A small polling app made to be deployed in minutes on Vercel. Visitors answer a single- or multiple-choice question and see the results live. A back-office shows the breakdown and the vote log, lets the organiser block an address or delete a vote, and edits the question, which resets the votes. One vote per IP address, stored in Upstash Redis.",
+            "fr": "Une petite application de sondage pensée pour être déployée en quelques minutes sur Vercel. Les visiteurs répondent à une question à choix unique ou multiple et voient les résultats en direct. Un back-office affiche la répartition et le journal des votes, permet de bloquer une adresse ou de supprimer un vote, et de modifier la question, ce qui remet les votes à zéro. Un vote par adresse IP, stocké dans Upstash Redis."
+        },
+        "tech": "NEXT.JS 14 - REACT 18 - UPSTASH REDIS - VERCEL",
+        "context": "Personal Project | Solo",
+        "image": "sondagex.webp",
+        "imagePortrait": "sondagex-portrait.webp",
+        "imageSquare": "sondagex-square.webp",
+        "link": "",
+        "year": "2026",
+        "role": {
+            "en": "Solo full-stack developer",
+            "fr": "Développeur full-stack solo"
+        },
+        "highlights": {
+            "en": [
+                "Single- or multiple-choice questions, with live results once the vote is in.",
+                "Back-office with a per-option breakdown, a vote log filtered by address, address blocking and vote deletion.",
+                "Next.js API routes on Vercel with Upstash Redis as the only store."
+            ],
+            "fr": [
+                "Questions à choix unique ou multiple, avec résultats en direct une fois le vote enregistré.",
+                "Back-office avec répartition par option, journal des votes filtrable par adresse, blocage d'adresses et suppression de votes.",
+                "Routes d'API Next.js sur Vercel, avec Upstash Redis comme seul stockage."
+            ]
+        }
+    },
+    {
         "id": 22,
         "game": "neon-horizon",
         "title": {
@@ -643,6 +871,44 @@
                 "Composition de scènes audio-réactives pilotée par la Web Audio API.",
                 "Narration visuelle bâtie sur tensions rythmiques et contraste chromatique.",
                 "Rythme émotionnel privilégié à la densité d'information."
+            ]
+        }
+    },
+    {
+        "id": 29,
+        "title": {
+            "en": "GALERIE MUSICALE",
+            "fr": "GALERIE MUSICALE"
+        },
+        "type": {
+            "en": "INTERACTIVE MUSIC GALLERY",
+            "fr": "GALERIE MUSICALE INTERACTIVE"
+        },
+        "description": {
+            "en": "A first-year MMI project (SAÉ 1.05) around one question: how does chaos bring light? Six tracks, from Moondog to Daft Punk, are stacked as vinyl records along the edge of the page; a click puts one on the pixel-art turntable, opens its sheet and lets you listen to it. A form also lets visitors suggest a track of their own, sent to the course's API.",
+            "fr": "Un projet de première année de MMI (SAÉ 1.05) autour d'une question : comment le chaos apporte-t-il la lumière ? Six morceaux, de Moondog à Daft Punk, sont empilés en vinyles au bord de la page ; un clic pose le disque sur la platine en pixel art, ouvre sa fiche et permet de l'écouter. Un formulaire permet aussi aux visiteurs de proposer leur propre morceau, envoyé à l'API du cours."
+        },
+        "tech": "HTML - CSS - JAVASCRIPT - JSON",
+        "context": "Academic Project | Solo",
+        "image": "galerie-musicale.webp",
+        "imagePortrait": "galerie-musicale-portrait.webp",
+        "imageSquare": "galerie-musicale-square.webp",
+        "link": "https://madore.projetsmmichamps.fr/sae105/",
+        "year": "2025",
+        "role": {
+            "en": "Solo designer & front-end developer",
+            "fr": "Designer & développeur front-end solo"
+        },
+        "highlights": {
+            "en": [
+                "Track data loaded from a JSON file and laid out as a stack of records.",
+                "Audio playback with the turntable animated in CSS.",
+                "Submission form validated field by field: required fields, e-mail, URL and consent."
+            ],
+            "fr": [
+                "Données des morceaux chargées depuis un fichier JSON et disposées en pile de vinyles.",
+                "Lecture audio avec la platine animée en CSS.",
+                "Formulaire de proposition validé champ par champ : champs obligatoires, e-mail, URL et consentement."
             ]
         }
     },
