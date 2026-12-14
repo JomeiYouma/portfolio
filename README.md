@@ -20,16 +20,15 @@ React 19, Vite, GSAP, Motion, three.js with React Three Fiber, OGL, prerendered 
 ## Structure
 
 ```
-v2/                           current version (see v2/README.md)
-.github/workflows/            builds v2 and deploys it to GitHub Pages
-index.html, assets/, data/    first version: static HTML, CSS and JavaScript
+v2/                  the site (see v2/README.md)
+.github/workflows/   builds v2 and deploys it to GitHub Pages
 ```
 
-The live site is `v2`. Only part of the first version is kept at the root, for reference: its stylesheets and scripts were removed when v2 shipped, and the complete version is in the history before commit `bc78b81`.
+The first version (static HTML, CSS and JavaScript) has been removed; it is in the history before commit `bc78b81`.
 
 ## Run locally
 
-Node 22.12 or later is recommended: Vite needs 20.19+, and Puppeteer (prerender step) declares 22.12+.
+Node 22.12 or later (Puppeteer, used by the prerender step, requires it); the deploy workflow uses Node 22.
 
 ```bash
 cd v2
