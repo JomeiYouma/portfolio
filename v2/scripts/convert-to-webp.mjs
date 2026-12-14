@@ -1,8 +1,9 @@
 import { readdir, stat, unlink } from 'node:fs/promises'
 import { join, extname, basename } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 
-const IMAGES_DIR = new URL('../public/assets/images/', import.meta.url)
+const IMAGES_DIR = fileURLToPath(new URL('../public/assets/images/', import.meta.url))
 const KEEP_PNG = new Set(['og-image.png'])
 const QUALITY = 80
 
@@ -18,7 +19,7 @@ let totalBefore = 0
 let totalAfter = 0
 
 for (const file of pngs) {
-  const src = join(IMAGES_DIR.pathname.replace(/^\//, ''), file)
+  const src = join(IMAGES_DIR, file)
   const dst = src.replace(/\.png$/i, '.webp')
   const before = (await stat(src)).size
   await sharp(src).webp({ quality: QUALITY }).toFile(dst)

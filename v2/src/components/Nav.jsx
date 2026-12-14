@@ -8,11 +8,13 @@ import { asset } from '../utils/asset'
 const Nav = ({ sections, activeId }) => {
   const { t, lang } = useI18n()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [menuSectionId, setMenuSectionId] = useState(activeId)
 
   // Close the mobile menu whenever the active section changes (e.g. after a tap)
-  useEffect(() => {
+  if (menuSectionId !== activeId) {
+    setMenuSectionId(activeId)
     setMenuOpen(false)
-  }, [activeId])
+  }
 
   // Close on Escape and lock body scroll while open
   useEffect(() => {

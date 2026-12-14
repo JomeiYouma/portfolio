@@ -6,33 +6,46 @@ Personal portfolio of Raphaël Madoré (Youma), creative developer.
 
 ## What it shows
 
-- Projects with a detail view, a section for browser games, skills, testimonials, services and contact
-- Four themes (Neon, Riso, Galerie, Origami), switched with Shift+click on the contrast button; Origami is a paper map in 3D that unrolls as you scroll
+- Projects with a detail view, a section for browser games, skills, testimonials, services and contact, with a quote request form
+- An opening sequence where the visitor picks a theme by loading a revolver and shooting a bottle (skippable, once per session)
+- Four themes (Neon, Riso, Galerie, Origami), switched with Shift+click on the contrast button (long press on touch screens); Galerie is a 3D exhibition rotunda and Origami a paper map in 3D that unrolls as you scroll
 - French and English, switchable at any time
 - A high-contrast mode for readability
 - Recent GitHub activity, fetched from the GitHub API
 
+## Stack
+
+React 19, Vite, GSAP, Motion, three.js with React Three Fiber, OGL, prerendered with Puppeteer.
+
 ## Structure
 
 ```
-index.html, assets/, data/    first version: static HTML, CSS and JavaScript
-v2/                           current version: React 19, Vite, GSAP, Motion, OGL
-.github/workflows/            builds v2 and deploys it to GitHub Pages
+v2/                  the site (see v2/README.md)
+.github/workflows/   builds v2 and deploys it to GitHub Pages
 ```
 
-The live site is `v2`. The first version is kept at the root for reference.
+The first version (static HTML, CSS and JavaScript) has been removed; it is in the history before commit `bc78b81`.
 
 ## Run locally
+
+Node 22.12 or later (Puppeteer, used by the prerender step, requires it); the deploy workflow uses Node 22.
 
 ```bash
 cd v2
 npm install
 npm run dev                  # development server
-npm run build                # production build, followed by the prerender step
+npm run build                # production build, followed by the prerender step (needs Chrome)
 npm run build:no-prerender   # production build only
+npm run preview              # serve the build
 npm run lint
 ```
+
+`v2/README.md` lists the other scripts and describes how the code is organised.
 
 ## Deployment
 
 Every push to `main` runs the GitHub Actions workflow, which builds `v2` and publishes `v2/dist` to GitHub Pages.
+
+## Context
+
+Personal project, built and maintained alongside multimedia and web development studies.
