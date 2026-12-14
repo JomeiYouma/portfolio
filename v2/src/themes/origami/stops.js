@@ -13,16 +13,14 @@ const pick = (value, lang) => value[lang] || value.en
 // Decorative props dropped on low-perf devices carry `lite: false`
 const deco = (type, x, ds, extra = {}) => ({ type, x, ds, scale: 1, yaw: 0, y: 0, lite: true, ...extra })
 
-const cloud = (x, ds, y = 5.6, scale = 1) => deco('cloud', x, ds, { y, scale, lite: false })
-
 // The paper city, along the far edge of the Works stop
 const BUILDINGS = [
   { x: 3.9, ds: -5.7 },
-  { x: 4.5, ds: -3.9 },
+  { x: 4.25, ds: -3.9 },
   { x: 4.2, ds: -2.0 },
-  { x: 4.4, ds: 0.2 },
+  { x: 4.25, ds: 0.2 },
   { x: 3.9, ds: 2.3 },
-  { x: 4.5, ds: 4.4 },
+  { x: 4.25, ds: 4.4 },
   { x: 4.0, ds: 6.6 },
 ]
 
@@ -56,12 +54,11 @@ export const STOPS = [
       deco('mountain', -4.3, 4.6, { scale: 1.1 }),
       deco('mountain', 4.6, 4.0, { scale: 0.9, yaw: 0.6 }),
       deco('mountain', -3.6, 6.4, { scale: 0.7, yaw: 1.2, lite: false }),
-      deco('pine', -4.4, -2.6, { scale: 1.1 }),
+      deco('pine', -4.0, -2.6, { scale: 1.1 }),
       deco('pine', -4.3, -1.0, { scale: 0.8, yaw: 1 }),
       deco('pine', 4.1, 1.8, { scale: 1 }),
       deco('pine', 3.4, 2.6, { scale: 0.7, yaw: 2, lite: false }),
       deco('rock', 3.0, -2.9, { scale: 0.8 }),
-      cloud(-4.6, 5, 4, 0.5),
     ],
     landmarks: [
       { id: 'signpost', type: 'signpost', x: 4.3, ds: 0.6, yaw: -0.35, action: 'station', payload: 1, label: (t) => t('origami.landmarks.start') },
@@ -73,9 +70,9 @@ export const STOPS = [
   // 01 About: a house and a windmill, and the things of a life laid on the map
   {
     deco: [
-      deco('tree', -4.6, 3.7, { scale: 1.0 }),
-      deco('tree', -4.7, -2.6, { scale: 0.9, yaw: 1.4 }),
-      deco('tree', 4.4, -2.6, { scale: 0.8, yaw: 0.7, lite: false }),
+      deco('tree', -4.05, 3.7, { scale: 1.0 }),
+      deco('tree', -4.1, -2.6, { scale: 0.9, yaw: 1.4 }),
+      deco('tree', 4.2, -2.6, { scale: 0.8, yaw: 0.7, lite: false }),
       deco('pine', 2.5, 3.1, { scale: 0.8 }),
       deco('rock', 2.9, 2.6, { scale: 0.9, yaw: 2.2 }),
     ],
@@ -96,9 +93,8 @@ export const STOPS = [
   {
     deco: [
       ...BUILDINGS.map((spot, i) => deco('building', spot.x, spot.ds, { seed: i + 1, lite: i % 2 === 0 })),
-      deco('pine', 4.6, -7.5, { scale: 0.9 }),
-      deco('pine', 4.5, 8.4, { scale: 1.0, yaw: 2, lite: false }),
-      cloud(4.6, 6, 4.2, 0.45),
+      deco('pine', 4.15, -7.5, { scale: 0.9 }),
+      deco('pine', 4.1, 8.4, { scale: 1.0, yaw: 2, lite: false }),
     ],
     landmarks: FLAGSHIPS.map(([index, type, ds, yaw]) => ({
       id: `flagship-${projects[index].id}`,
@@ -115,9 +111,9 @@ export const STOPS = [
   // and the Yeti of my Minecraft mod
   {
     deco: [
-      deco('tree', -4.3, -2.4, { scale: 0.9, yaw: 1 }),
-      deco('pine', -4.4, 2.7, { scale: 0.8 }),
-      deco('crate', 4.6, 2.8, { scale: 0.7, yaw: 0.6, lite: false }),
+      deco('tree', -4.1, -2.4, { scale: 0.9, yaw: 1 }),
+      deco('pine', -4.2, 2.7, { scale: 0.8 }),
+      deco('crate', 4.3, 2.8, { scale: 0.7, yaw: 0.6, lite: false }),
     ],
     landmarks: [
       ...games.map((game, i) => ({
@@ -139,10 +135,10 @@ export const STOPS = [
   {
     deco: [
       deco('pine', 4.2, 2.4, { scale: 1 }),
-      deco('pine', -4.6, 3.0, { scale: 0.9, yaw: 1 }),
+      deco('pine', -4.15, 3.0, { scale: 0.9, yaw: 1 }),
       deco('pine', -0.6, 2.9, { scale: 0.7, yaw: 2.4, lite: false }),
       deco('rock', -3.0, -2.6, { scale: 0.7 }),
-      deco('rock', 4.4, 0.6, { scale: 0.9, yaw: 1.1 }),
+      deco('rock', 4.15, 0.6, { scale: 0.9, yaw: 1.1 }),
       // The camp across the road: tents, firewood, a log to sit on
       deco('tent', 2.0, 1.3, { yaw: -0.5 }),
       deco('tent', 3.4, 0.2, { scale: 0.85, yaw: -1.0 }),
@@ -167,11 +163,11 @@ export const STOPS = [
   // 05 Services: a row of market stalls, one per offer
   {
     deco: [
-      deco('crate', 4.4, -2.4, { scale: 0.8 }),
-      deco('crate', 4.5, 2.5, { scale: 0.7, yaw: 0.5 }),
-      deco('crate', 4.2, 2.9, { scale: 0.5, yaw: 1.2, lite: false }),
-      deco('tree', -4.2, 2.5, { scale: 1, yaw: 0.8 }),
-      deco('pine', -4.4, -2.5, { scale: 0.9 }),
+      deco('crate', 4.1, -2.4, { scale: 0.8 }),
+      deco('crate', 4.2, 2.5, { scale: 0.7, yaw: 0.5 }),
+      deco('crate', 3.95, 2.95, { scale: 0.5, yaw: 1.2, lite: false }),
+      deco('tree', -4.05, 2.5, { scale: 1, yaw: 0.8 }),
+      deco('pine', -4.1, -2.5, { scale: 0.9 }),
       // The market square before the stalls: a well, a loaded cart, barrels and sacks
       deco('well', -0.6, 1.3, { yaw: 0.3 }),
       deco('cart', 0.9, 2.9, { yaw: 0.4 }),
@@ -179,7 +175,7 @@ export const STOPS = [
       deco('barrel', 1.75, 0.75, { scale: 0.85, yaw: 0.6 }),
       deco('sack', 1.55, -0.3, { yaw: 1.1 }),
       deco('sack', 1.2, 0.5, { scale: 0.8, yaw: 2.3, lite: false }),
-      deco('barrel', -4.5, 0.6, { scale: 0.9 }),
+      deco('barrel', -4.25, 0.6, { scale: 0.9 }),
       deco('tree', -0.6, 3.9, { scale: 0.9, yaw: 2.1, lite: false }),
     ],
     landmarks: SERVICES.map((key, i) => ({
@@ -199,17 +195,16 @@ export const STOPS = [
     deco: [
       deco('lighthouse', 3.9, 4.0, { scale: 1 }),
       deco('rock', 3.2, 4.4, { scale: 0.8 }),
-      deco('rock', 4.5, 3.3, { scale: 0.6, yaw: 1.3, lite: false }),
+      deco('rock', 4.25, 3.3, { scale: 0.6, yaw: 1.3, lite: false }),
       deco('pine', -4.2, 3.2, { scale: 1 }),
       deco('pine', -3.5, 4.3, { scale: 0.7, yaw: 1.5, lite: false }),
-      cloud(-4.5, 6, 4, 0.5),
       // Where the post comes from: a dovecote, a bench, letters dropped on the way, planes in flight
       deco('dovecote', -1.3, 2.2, { yaw: 0.4 }),
       deco('bench', -0.2, 0.7, { yaw: 0.15 }),
       deco('envelope', -2.6, 0.3, { scale: 0.45, yaw: 0.4 }),
       deco('envelope', 0.9, 2.9, { scale: 0.4, yaw: -0.6, lite: false }),
-      deco('plane', -2.3, 3.0, { y: 2.3, scale: 0.8, yaw: 0.9 }),
-      deco('plane', 0.6, 4.6, { y: 3.0, scale: 0.6, yaw: 2.4, lite: false }),
+      deco('plane', -2.3, 3.0, { y: 1.5, scale: 0.8, yaw: 0.9 }),
+      deco('plane', 0.8, 3.6, { y: 1.8, scale: 0.6, yaw: 2.4, lite: false }),
       deco('tree', -3.4, 1.0, { scale: 0.85, yaw: 0.7 }),
     ],
     landmarks: [
