@@ -608,44 +608,6 @@
         }
     },
     {
-        "id": 28,
-        "title": {
-            "en": "SONDAGEX",
-            "fr": "SONDAGEX"
-        },
-        "type": {
-            "en": "POLLING WEB APP",
-            "fr": "APPLICATION DE SONDAGE"
-        },
-        "description": {
-            "en": "A small polling app made to be deployed in minutes on Vercel. Visitors answer a single- or multiple-choice question and see the results live. A back-office shows the breakdown and the vote log, lets the organiser block an address or delete a vote, and edits the question, which resets the votes. One vote per IP address, stored in Upstash Redis.",
-            "fr": "Une petite application de sondage pensée pour être déployée en quelques minutes sur Vercel. Les visiteurs répondent à une question à choix unique ou multiple et voient les résultats en direct. Un back-office affiche la répartition et le journal des votes, permet de bloquer une adresse ou de supprimer un vote, et de modifier la question, ce qui remet les votes à zéro. Un vote par adresse IP, stocké dans Upstash Redis."
-        },
-        "tech": "NEXT.JS 14 - REACT 18 - UPSTASH REDIS - VERCEL",
-        "context": "Personal Project | Solo",
-        "image": "sondagex.webp",
-        "imagePortrait": "sondagex-portrait.webp",
-        "imageSquare": "sondagex-square.webp",
-        "link": "",
-        "year": "2026",
-        "role": {
-            "en": "Solo full-stack developer",
-            "fr": "Développeur full-stack solo"
-        },
-        "highlights": {
-            "en": [
-                "Single- or multiple-choice questions, with live results once the vote is in.",
-                "Back-office with a per-option breakdown, a vote log filtered by address, address blocking and vote deletion.",
-                "Next.js API routes on Vercel with Upstash Redis as the only store."
-            ],
-            "fr": [
-                "Questions à choix unique ou multiple, avec résultats en direct une fois le vote enregistré.",
-                "Back-office avec répartition par option, journal des votes filtrable par adresse, blocage d'adresses et suppression de votes.",
-                "Routes d'API Next.js sur Vercel, avec Upstash Redis comme seul stockage."
-            ]
-        }
-    },
-    {
         "id": 22,
         "game": "neon-horizon",
         "title": {
