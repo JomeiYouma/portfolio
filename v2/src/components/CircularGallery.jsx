@@ -487,7 +487,16 @@ const CircularGallery = forwardRef(({
   useEffect(() => {
     if (!containerRef.current || !items || items.length === 0) return
     const el = containerRef.current
-    appRef.current = new GalleryApp(el, { items, bend, textColor, borderRadius, font, scrollSpeed, scrollEase, onSelect })
+    // Without WebGL (blocked GPU, or the prerender browser in CI) OGL's Renderer
+    // throws on its null context; leave the gallery empty rather than let the
+    // error unmount the whole page.
+    try {
+      appRef.current = new GalleryApp(el, { items, bend, textColor, borderRadius, font, scrollSpeed, scrollEase, onSelect })
+    } catch (error) {
+      console.warn('[gallery] WebGL unavailable, gallery disabled:', error.message)
+      appRef.current = null
+      return
+    }
 
     // Pause the WebGL render loop when the gallery is off-screen. Without this
     // the renderer.render() call (full GL draw) keeps firing 60fps forever in
