@@ -23,9 +23,10 @@ export default defineConfig([
       },
     },
     rules: {
-      // Capital-cased identifiers (components) and `motion` (JSX namespace from `motion/react`)
-      // are ignored because the bundled ESLint config has no React JSX plugin to detect their usage.
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]|^motion$' }],
+      // Capital-cased identifiers (components, including props renamed to one such as `as: Tag`)
+      // and `motion` (JSX namespace from `motion/react`) are ignored because the bundled ESLint
+      // config has no React JSX plugin to detect their usage.
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]|^motion$', argsIgnorePattern: '^[A-Z_]' }],
     },
   },
 ])
