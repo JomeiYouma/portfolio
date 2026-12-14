@@ -21,6 +21,8 @@ export const rng = (seed) => {
 }
 
 export const CARD = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92, metalness: 0 })
+// The clouds round the desk glow a little of their own: far from the lamp, plain card would turn them grey as stone
+export const CLOUD = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 1, metalness: 0, emissive: '#fff4e6', emissiveIntensity: 0.5 })
 
 const tint = new THREE.Color()
 
@@ -177,6 +179,19 @@ const BUILDERS = {
     ico(0.38, 1, PROPS.cloud, { r, x: -0.52, y: -0.08, j: 0.03, v: 0.03 }),
     ico(0.42, 1, PROPS.cloud, { r, x: 0.52, y: -0.05, z: 0.1, j: 0.03, v: 0.03 }),
   ]),
+  // A bank of cloud to set the desk in: puffs of every size along x, flat underneath
+  cloudBank: (r) => {
+    const puffs = []
+    const n = 5 + Math.floor(r() * 3)
+    for (let i = 0; i < n; i++) {
+      const along = (i / (n - 1) - 0.5) * 2.6
+      const middle = 1 - Math.abs(along) / 1.6
+      puffs.push(ico(0.42 + middle * 0.4 + r() * 0.2, 1, PROPS.cloud, {
+        r, x: along + (r() - 0.5) * 0.3, y: 0.25 + middle * 0.3 + r() * 0.15, z: (r() - 0.5) * 0.7, sy: 0.78, j: 0.04, v: 0.035,
+      }))
+    }
+    return merge(puffs)
+  },
   crate: (r) => box(0.42, 0.42, 0.42, PROPS.wood, { r, j: 0.015, v: 0.08 }),
   lighthouse: (r) => merge([
     ...[0, 1, 2, 3].map((i) => cyl(0.29 - i * 0.03, 0.33 - i * 0.03, 0.56, 8, i % 2 ? PROPS.stripe : PROPS.snow, { r, y: i * 0.55, j: 0.008, v: 0.03 })),
