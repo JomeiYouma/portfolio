@@ -143,6 +143,13 @@ export const STOPS = [
       deco('pine', -0.6, 2.9, { scale: 0.7, yaw: 2.4, lite: false }),
       deco('rock', -3.0, -2.6, { scale: 0.7 }),
       deco('rock', 4.4, 0.6, { scale: 0.9, yaw: 1.1 }),
+      // The camp across the road: tents, firewood, a log to sit on
+      deco('tent', 2.0, 1.3, { yaw: -0.5 }),
+      deco('tent', 3.4, 0.2, { scale: 0.85, yaw: -1.0 }),
+      deco('woodpile', 1.0, 2.7, { yaw: 0.3 }),
+      deco('stump', 0.5, 1.0, { yaw: 0.8, lite: false }),
+      deco('log', -3.9, 1.0, { yaw: 1.2 }),
+      deco('pine', 3.0, 3.6, { scale: 0.8, yaw: 0.5, lite: false }),
     ],
     landmarks: [
       { id: 'campfire', type: 'campfire', x: -3.2, ds: 0.4, yaw: 0, action: null, label: () => null },
@@ -165,6 +172,15 @@ export const STOPS = [
       deco('crate', 4.2, 2.9, { scale: 0.5, yaw: 1.2, lite: false }),
       deco('tree', -4.2, 2.5, { scale: 1, yaw: 0.8 }),
       deco('pine', -4.4, -2.5, { scale: 0.9 }),
+      // The market square before the stalls: a well, a loaded cart, barrels and sacks
+      deco('well', -0.6, 1.3, { yaw: 0.3 }),
+      deco('cart', 0.9, 2.9, { yaw: 0.4 }),
+      deco('barrel', 1.6, 0.2),
+      deco('barrel', 1.75, 0.75, { scale: 0.85, yaw: 0.6 }),
+      deco('sack', 1.55, -0.3, { yaw: 1.1 }),
+      deco('sack', 1.2, 0.5, { scale: 0.8, yaw: 2.3, lite: false }),
+      deco('barrel', -4.5, 0.6, { scale: 0.9 }),
+      deco('tree', -0.6, 3.9, { scale: 0.9, yaw: 2.1, lite: false }),
     ],
     landmarks: SERVICES.map((key, i) => ({
       id: `service-${key}`,
@@ -187,6 +203,14 @@ export const STOPS = [
       deco('pine', -4.2, 3.2, { scale: 1 }),
       deco('pine', -3.5, 4.3, { scale: 0.7, yaw: 1.5, lite: false }),
       cloud(-4.5, 6, 4, 0.5),
+      // Where the post comes from: a dovecote, a bench, letters dropped on the way, planes in flight
+      deco('dovecote', -1.3, 2.2, { yaw: 0.4 }),
+      deco('bench', -0.2, 0.7, { yaw: 0.15 }),
+      deco('envelope', -2.6, 0.3, { scale: 0.45, yaw: 0.4 }),
+      deco('envelope', 0.9, 2.9, { scale: 0.4, yaw: -0.6, lite: false }),
+      deco('plane', -2.3, 3.0, { y: 2.3, scale: 0.8, yaw: 0.9 }),
+      deco('plane', 0.6, 4.6, { y: 3.0, scale: 0.6, yaw: 2.4, lite: false }),
+      deco('tree', -3.4, 1.0, { scale: 0.85, yaw: 0.7 }),
     ],
     landmarks: [
       { id: 'plane', type: 'plane', x: 3.0, ds: -1.3, y: 0.35, yaw: 0.3, action: 'quote', payload: null, label: (t) => t('origami.landmarks.quote') },

@@ -51,4 +51,6 @@ export const PROPS = {
   stripe: '#b8381f',
   sail: '#f6f2ea',
   gold: '#e0b84b',
+  burlap: '#c9ae80',
+  canvas: '#e9d5b3',
 }

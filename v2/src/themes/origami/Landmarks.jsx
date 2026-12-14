@@ -48,6 +48,37 @@ const yetiPose = (m, { rear = 0, frontR = 0, frontL = 0, neckX, neckYaw = [YETI_
   })
 }
 
+// Its idle loop runs on its own clock, advanced only while the map is alive,
+// so it picks up where it stopped instead of jumping to the wall-clock time.
+// Every sway is a whole number of turns of one loop: the cycle closes on itself.
+const YETI_LOOP = 12.8
+const yetiIdle = (clock = 0) => {
+  const a = (clock / YETI_LOOP) * TAU
+  return {
+    rear: 0.02 * sin(a * 3),
+    frontR: 0,
+    frontL: 0,
+    neckX: [YETI_NECK + 0.06 * sin(a * 3), YETI_NECK + 0.06 * sin(a * 3 + 2.1)],
+    neckYaw: [YETI_YAW + 0.08 * sin(a * 2), YETI_YAW + 0.08 * sin(a * 2 + 1.3)],
+    headX: [0, 0],
+    jaw: [YETI_JAW + 0.04 * sin(a * 4), YETI_JAW + 0.04 * sin(a * 4 + 1.0)],
+    stretch: 1,
+  }
+}
+// Reared up, front paws raised, necks stretched, both jaws wide open
+const YETI_ROAR = {
+  rear: -0.8,
+  frontR: -1.3,
+  frontL: -0.9,
+  neckX: [-0.6, -0.5],
+  neckYaw: [0.6, 0.6],
+  headX: [0.2, 0.3],
+  jaw: [1.05, 1.05],
+  stretch: 3,
+}
+const blend = (a, b, k) => (Array.isArray(a) ? a.map((v, i) => mix(v, b[i], k)) : mix(a, b, k))
+const yetiBetween = (from, to, k) => Object.fromEntries(Object.keys(from).map((key) => [key, blend(from[key], to[key], k)]))
+
 // Per type: the box that answers the pointer (w, h, d); the moving piece and
 // where it hangs; the click animation, `t` running 0 → 1 from the rest pose
 // and back to it; what runs while the map is alive.
@@ -270,34 +301,25 @@ const TYPES = {
     },
   },
   // Clicked, it roars as in the game: rears up, front paws raised, necks
-  // stretched, both jaws wide open, shaking; then drops back on all fours
+  // stretched, both jaws wide open, shaking; then drops back on all fours.
+  // It leaves the idle pose where it stood and lands back on it, so neither
+  // end of the roar snaps.
   yeti: {
     mc: MC_TYPES.yeti,
     hit: [1.8, 1.7, 2.8],
     duration: 2.6,
-    pose: (t, g, m) => {
+    pose: (t, g, m, st) => {
       const k = t < 0.22 ? smooth(t / 0.22) : t > 0.72 ? smooth((1 - t) / 0.28) : 1
-      const shake = t > 0.25 && t < 0.68 ? sin(t * 140) * 0.05 : 0
-      yetiPose(m, {
-        rear: mix(0, -0.8, k) + shake,
-        frontR: mix(0, -1.3, k),
-        frontL: mix(0, -0.9, k),
-        neckX: [mix(YETI_NECK, -0.6, k), mix(YETI_NECK, -0.5, k)],
-        neckYaw: [mix(YETI_YAW, 0.6, k), mix(YETI_YAW, 0.6, k)],
-        headX: [0.2 * k, 0.3 * k],
-        jaw: [mix(YETI_JAW, 1.05, k), mix(YETI_JAW, 1.05, k)],
-        stretch: mix(1, 3, k),
-      })
+      // The shake swells and fades instead of starting on a jolt
+      const shake = t > 0.22 && t < 0.72 ? sin(t * 140) * 0.05 * sin(((t - 0.22) / 0.5) * Math.PI) : 0
+      const pose = yetiBetween(yetiIdle(st.clock), YETI_ROAR, k)
+      pose.rear += shake
+      yetiPose(m, pose)
     },
     // Each head sways at its own pace, the jaws breathe, the body rolls a little
-    idle: (time, g, m) => {
-      const ticks = time * 20
-      yetiPose(m, {
-        rear: 0.02 * sin(ticks * 0.08),
-        neckX: [YETI_NECK + 0.06 * sin(ticks * 0.07), YETI_NECK + 0.06 * sin(ticks * 0.07 + 2.1)],
-        neckYaw: [YETI_YAW + 0.08 * sin(ticks * 0.05), YETI_YAW + 0.08 * sin(ticks * 0.05 + 1.3)],
-        jaw: [YETI_JAW + 0.04 * sin(ticks * 0.1), YETI_JAW + 0.04 * sin(ticks * 0.1 + 1.0)],
-      })
+    idle: (time, g, m, st, delta) => {
+      st.clock = ((st.clock ?? 0) + delta) % YETI_LOOP
+      yetiPose(m, yetiIdle(st.clock))
     },
   },
 }
