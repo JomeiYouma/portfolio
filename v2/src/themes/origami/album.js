@@ -16,8 +16,11 @@ export const PRINT = { width: 1.36, height: 0.85, border: 0.08 }
 
 const ROWS = [-4.1, -2.45, 0.9]
 const FIRST = STATION_S[2] - 6.5 // 29.5
-const PITCH = 1.6
-const PER_ROW = 10
+// The stretch of road the album covers: ten prints a row, 1.6 apart. With
+// more projects than slots, the rows tighten within the same stretch rather
+// than run into the next stop.
+const SPAN = 9 * 1.6
+const MIN_PER_ROW = 10
 
 // No print on the name of the stop, nor just before it, where its pin would
 // stand in front of the letters
@@ -27,11 +30,19 @@ const onName = (x, s) =>
   && s + PRINT.height / 2 > NAME.s - NAME.height / 2 - 1.2
   && s - PRINT.height / 2 < NAME.s + NAME.height / 2 + 0.4
 
-const slots = []
-for (let k = 0; k < PER_ROW; k++) {
-  const s = FIRST + k * PITCH
-  ROWS.forEach((x) => { if (!onName(x, s)) slots.push({ x, s }) })
+const layout = (perRow) => {
+  const pitch = SPAN / (perRow - 1)
+  const free = []
+  for (let k = 0; k < perRow; k++) {
+    const s = FIRST + k * pitch
+    ROWS.forEach((x) => { if (!onName(x, s)) free.push({ x, s }) })
+  }
+  return free
 }
+
+let perRow = MIN_PER_ROW
+let slots = layout(perRow)
+while (slots.length < projects.length) slots = layout(++perRow)
 
 export const ALBUM = projects.map((project, index) => {
   const slot = slots[Math.floor((index * slots.length) / projects.length)]
