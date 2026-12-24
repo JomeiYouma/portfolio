@@ -1,26 +1,19 @@
 import { useState, useEffect } from 'react'
 
-export const useContrast = () => {
-  const [isActive, setIsActive] = useState(false)
+const readStoredMode = () => localStorage.getItem('contrast-mode') === 'true'
 
+export const useContrast = () => {
+  const [isActive, setIsActive] = useState(readStoredMode)
+
+  // The high-contrast stylesheet is scoped on this body class
   useEffect(() => {
-    const storedMode = localStorage.getItem('contrast-mode')
-    const initialMode = storedMode === 'true'
-    setIsActive(initialMode)
-    if (initialMode) {
-      document.body.classList.add('aaa-contrast')
-    }
-  }, [])
+    document.body.classList.toggle('aaa-contrast', isActive)
+  }, [isActive])
 
   const toggle = () => {
     const newMode = !isActive
     setIsActive(newMode)
     localStorage.setItem('contrast-mode', newMode.toString())
-    if (newMode) {
-      document.body.classList.add('aaa-contrast')
-    } else {
-      document.body.classList.remove('aaa-contrast')
-    }
   }
 
   return { isActive, toggle }

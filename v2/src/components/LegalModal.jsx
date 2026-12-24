@@ -9,9 +9,16 @@ const LegalModal = ({ isOpen, onClose, tab: initialTab = 'legal' }) => {
   const closeRef = useRef(null)
   const previousFocusRef = useRef(null)
 
+  // Each opening starts on the tab it was opened for
+  const openedTab = isOpen ? initialTab : null
+  const [shownTab, setShownTab] = useState(openedTab)
+  if (shownTab !== openedTab) {
+    setShownTab(openedTab)
+    if (openedTab) setTab(openedTab)
+  }
+
   useEffect(() => {
     if (!isOpen) return
-    setTab(initialTab)
     previousFocusRef.current = document.activeElement
     document.body.classList.add('is-modal-open')
     const onKey = (e) => { if (e.key === 'Escape') onClose() }
