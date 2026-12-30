@@ -12,11 +12,12 @@
       "seoH1": "Raphaël Madoré, creative full-stack developer based in France",
       "title": "YOUMA",
       "subtitle": "Creative Developer",
-      "description": "Open to job opportunities worldwide. Passionate about building polished, intuitive, and thoughtful digital experiences that leave a mark.",
+      "description": "Websites, redesigns and interactive experiences, in France or remotely. Polished, intuitive, and thoughtful digital work that leaves a mark.",
       "cta": "Explore My Work",
       "servicesCta": "Request a Quote",
-      "status": "Available for hire",
+      "status": "Open to new projects",
       "location": "France / Remote",
+      "locationLabel": "Location",
       "bubbleLabel": "Welcome",
       "bubbleText": "Thanks for stopping by. Enjoy the portfolio."
     },
@@ -29,6 +30,7 @@
       "languagesList": "HTML – CSS – JS – PHP – Lua – Python",
       "frameworks": "Known Frameworks",
       "frameworksList": "React JS – Laravel – Bootstrap – Next JS – Tailwind CSS – Three JS",
+      "tools": "Tools",
       "certifications": {
         "title": "Web Quality Training",
         "description": "Opquast Advanced certified — a recognized web quality benchmark covering 250+ best practices in accessibility, SEO, performance, privacy, and user experience.",
@@ -57,8 +59,8 @@
         }
       },
       "cta": "Work With Me",
-      "cv": "Download CV",
-      "coverLetter": "Cover Letter"
+      "mailSubject": "Let's work together!",
+      "cv": "Download CV"
     },
     "projects": {
       "eyebrow": "Portfolio",
@@ -133,6 +135,9 @@
       "last3Months": "Last 3 Months",
       "latestActivity": "Latest Activity",
       "loading": "connecting_to_server...",
+      "loadError": "failed_to_load_github_data",
+      "noDescription": "No description",
+      "updatedAt": "updated_on",
       "footerLead": "built with",
       "footerLines": [
         { "struck": "passion & dedication", "instead": "lots of coffee" },
@@ -168,6 +173,7 @@
     "intro": {
       "title": "Load the portfolio",
       "start": "Click to load",
+      "startTouch": "Tap to load",
       "fire": "Fire",
       "skip": "Skip the intro",
       "mute": "Mute",
@@ -276,10 +282,14 @@
       "loading": "Loading…",
       "githubError": "GitHub data could not be loaded."
     },
-    "coverLetterModal": {
-      "title": "Coming Soon",
-      "message": "The cover letter will be available soon!",
-      "ok": "OK"
+    "viewportGate": {
+      "title": "This theme needs another screen size",
+      "lead": "The {theme} theme does not fit this window. The {other} theme shows the same content at any size.",
+      "open": "Open the {other} theme",
+      "stay": "To stay on {theme}, enlarge the window, zoom out or rotate the device:",
+      "desktop": "Computer: at least {w} × {h} px, wider than tall",
+      "mobile": "Phone: {min} to {max} px wide, at least {h} px tall",
+      "current": "Current window: {w} × {h} px"
     },
     "quoteForm": {
       "title": "Request a Quote",
@@ -293,6 +303,13 @@
       "timeline": "Timeline",
       "timelinePlaceholder": "e.g. 2 to 4 weeks",
       "message": "Project description",
+      "requiredHint": "Fields marked with * are required.",
+      "errors": {
+        "name": "Enter your name.",
+        "email": "Enter your email address.",
+        "emailFormat": "This address looks incomplete. Expected format: name@example.com.",
+        "message": "Describe your project in a few words."
+      },
       "privacy": "Your information is only used to reply to your request. No tracking, no sharing.",
       "send": "Send my request",
       "sending": "Sending...",
@@ -304,7 +321,7 @@
     },
     "legal": {
       "close": "Close",
-      "updated": "Last updated: May 2026.",
+      "updated": "Last updated: December 2026.",
       "legal": {
         "tab": "Legal notice",
         "short": "Legal",
@@ -388,7 +405,7 @@
         "blocks": [
           {
             "heading": "What data is collected",
-            "body": "Only the data you actively send via the quote request form: name, email, project type, optional budget and timeline, and your message."
+            "body": "The only data collected by the publisher is what you send via the quote request form: name, email, project type, optional budget and timeline, and your message."
           },
           {
             "heading": "Why",
@@ -403,8 +420,18 @@
             "body": "Submissions are kept in my inbox as long as the project conversation is active, then archived or deleted on request."
           },
           {
-            "heading": "Cookies and tracking",
-            "body": "No tracking cookies, no analytics, no third-party advertising. The site stores a single preference locally: your selected language."
+            "heading": "Third-party services",
+            "body": [
+              "The site is hosted by GitHub Pages. Its Contact section shows public GitHub activity, requested by your browser from api.github.com and github-contributions-api.jogruber.de. The Gallery theme also loads a profile picture from avatars.githubusercontent.com.",
+              "These services receive your IP address, as with any web request. Fonts and icons are hosted with the site."
+            ]
+          },
+          {
+            "heading": "Cookies and local storage",
+            "body": [
+              "No cookies, no analytics, no third-party advertising.",
+              "Your browser keeps your display choices until you clear them: language, theme, high contrast mode and the sound of the opening sequence. Until the tab is closed, it also remembers that the opening sequence has played and the public GitHub data already loaded. None of this is sent to the publisher."
+            ]
           },
           {
             "heading": "Your rights",
@@ -427,11 +454,12 @@
       "seoH1": "Raphaël Madoré, développeur créatif full-stack basé en France",
       "title": "YOUMA",
       "subtitle": "Développeur Créatif",
-      "description": "Ouvert aux opportunités professionnelles dans le monde entier. Passionné par la création d'expériences numériques soignées, intuitives et réfléchies qui laissent une empreinte.",
+      "description": "Création de sites, refontes et expériences interactives, en France ou à distance. Des réalisations numériques soignées, intuitives et réfléchies, qui laissent une empreinte.",
       "cta": "Découvrir Mon Travail",
       "servicesCta": "Demander un devis",
-      "status": "Disponible",
-      "location": "France / Télétravail",
+      "status": "Ouvert aux projets",
+      "location": "France / À distance",
+      "locationLabel": "Localisation",
       "bubbleLabel": "Bienvenue",
       "bubbleText": "Merci de passer par ici. Bonne visite du portfolio."
     },
@@ -444,6 +472,7 @@
       "languagesList": "HTML – CSS – JS – PHP – Lua – Python",
       "frameworks": "Frameworks Connus",
       "frameworksList": "React JS – Laravel – Bootstrap – Next JS – Tailwind CSS – Three JS",
+      "tools": "Outils",
       "certifications": {
         "title": "Formation Qualité Web",
         "description": "Certifié Opquast Avancé — référentiel reconnu de qualité web couvrant plus de 250 bonnes pratiques en accessibilité, SEO, performance, confidentialité et expérience utilisateur.",
@@ -472,8 +501,8 @@
         }
       },
       "cta": "Travailler Avec Moi",
-      "cv": "Télécharger CV",
-      "coverLetter": "Lettre de Motivation"
+      "mailSubject": "Travaillons ensemble",
+      "cv": "Télécharger CV"
     },
     "projects": {
       "eyebrow": "Portfolio",
@@ -548,6 +577,9 @@
       "last3Months": "3 Derniers Mois",
       "latestActivity": "Activité Récente",
       "loading": "connexion_au_serveur...",
+      "loadError": "échec_du_chargement_github",
+      "noDescription": "Sans description",
+      "updatedAt": "mis_à_jour_le",
       "footerLead": "créé avec",
       "footerLines": [
         { "struck": "passion & dévouement", "instead": "beaucoup de café" },
@@ -583,6 +615,7 @@
     "intro": {
       "title": "Chargez le portfolio",
       "start": "Cliquez pour charger",
+      "startTouch": "Touchez pour charger",
       "fire": "Tirez",
       "skip": "Passer l’intro",
       "mute": "Couper le son",
@@ -691,10 +724,14 @@
       "loading": "Chargement…",
       "githubError": "Les données GitHub n'ont pas pu être chargées."
     },
-    "coverLetterModal": {
-      "title": "Bientôt Disponible",
-      "message": "La lettre de motivation sera bientôt disponible !",
-      "ok": "OK"
+    "viewportGate": {
+      "title": "Ce thème demande un autre format d’écran",
+      "lead": "Le thème {theme} ne tient pas dans cette fenêtre. Le thème {other} présente le même contenu à toutes les tailles.",
+      "open": "Ouvrir le thème {other}",
+      "stay": "Pour rester sur {theme}, agrandissez la fenêtre, réduisez le zoom ou tournez l’appareil :",
+      "desktop": "Ordinateur : au moins {w} × {h} px, en largeur",
+      "mobile": "Téléphone : de {min} à {max} px de large, au moins {h} px de haut",
+      "current": "Fenêtre actuelle : {w} × {h} px"
     },
     "quoteForm": {
       "title": "Demander un devis",
@@ -708,6 +745,13 @@
       "timeline": "Délai",
       "timelinePlaceholder": "ex. 2 à 4 semaines",
       "message": "Description du projet",
+      "requiredHint": "Les champs marqués d’un * sont obligatoires.",
+      "errors": {
+        "name": "Indiquez votre nom.",
+        "email": "Indiquez votre adresse email.",
+        "emailFormat": "Cette adresse semble incomplète. Format attendu : nom@exemple.fr.",
+        "message": "Décrivez votre projet en quelques mots."
+      },
       "privacy": "Vos informations servent uniquement à répondre à votre demande. Pas de tracking, pas de partage.",
       "send": "Envoyer ma demande",
       "sending": "Envoi...",
@@ -719,7 +763,7 @@
     },
     "legal": {
       "close": "Fermer",
-      "updated": "Dernière mise à jour : mai 2026.",
+      "updated": "Dernière mise à jour : décembre 2026.",
       "legal": {
         "tab": "Mentions légales",
         "short": "Mentions légales",
@@ -803,7 +847,7 @@
         "blocks": [
           {
             "heading": "Données collectées",
-            "body": "Uniquement les données que vous transmettez via le formulaire de demande de devis : nom, email, type de projet, budget et délai (facultatifs), et votre message."
+            "body": "Les seules données recueillies par l'éditeur sont celles que vous transmettez via le formulaire de demande de devis : nom, email, type de projet, budget et délai (facultatifs), et votre message."
           },
           {
             "heading": "Finalité",
@@ -818,8 +862,18 @@
             "body": "Les demandes sont conservées dans ma boîte mail tant que la conversation projet est active, puis archivées ou supprimées sur simple demande."
           },
           {
-            "heading": "Cookies et traceurs",
-            "body": "Aucun cookie de tracking, aucun outil d'analyse, aucune publicité tierce. Le site enregistre localement une seule préférence : la langue sélectionnée."
+            "heading": "Services tiers",
+            "body": [
+              "Le site est hébergé par GitHub Pages. Sa section Contact affiche une activité GitHub publique, demandée par votre navigateur à api.github.com et à github-contributions-api.jogruber.de. Le thème Galerie charge aussi une photo de profil depuis avatars.githubusercontent.com.",
+              "Ces services reçoivent votre adresse IP, comme pour toute requête web. Les polices et les icônes sont hébergées avec le site."
+            ]
+          },
+          {
+            "heading": "Cookies et stockage local",
+            "body": [
+              "Aucun cookie, aucun outil d'analyse, aucune publicité tierce.",
+              "Votre navigateur conserve vos choix d'affichage jusqu'à ce que vous les effaciez : langue, thème, mode contraste élevé et son de la séquence d'ouverture. Jusqu'à la fermeture de l'onglet, il retient aussi que la séquence d'ouverture a été jouée et les données GitHub publiques déjà chargées. Rien de cela n'est transmis à l'éditeur."
+            ]
           },
           {
             "heading": "Vos droits",

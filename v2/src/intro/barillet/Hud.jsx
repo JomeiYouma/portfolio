@@ -6,6 +6,11 @@ import { spring } from './motion'
 
 const GITHUB_URL = 'https://github.com/JomeiYouma'
 
+// Portrait only: height of a row of cards, and where the lowest one ends,
+// just above the rounds, as a share of the window height
+const CARD_ROW = 43
+const CARDS_BOTTOM = 0.32
+
 // The flat layer over the scene: item cards pinned to the rounds, the chamber
 // counter, the prompts, the speed lines, the aim reticle, the rounds left,
 // the cracks of the fallback reveal. Positions follow the scene through the
@@ -31,12 +36,20 @@ const Hud = ({
         if (!el) return
         const seated = cards[k] === 'seated'
         const at = seated ? rig.screen.cyl : p
-        // On a phone the cards stack in a column; a seated one still folds into the cylinder
+        // On a phone the rounds are closer together than the cards are wide: each card
+        // hangs above its round on its own row, rising to the right so that no thread
+        // crosses a card. A seated one still folds into the cylinder.
         let x
         let y
         if (portrait && !seated) {
-          x = 12
-          y = 78 + k * 64
+          const card = el.offsetWidth
+          const cartX = at.x * w
+          x = Math.max(8, Math.min(w - card - 8, cartX - card / 2))
+          const rows = rig.screen.carts.length * CARD_ROW
+          y = Math.max(64, h * CARDS_BOTTOM - rows) + (rig.screen.carts.length - 1 - k) * CARD_ROW
+          // The thread down to the round
+          el.style.setProperty('--bar-lead-x', `${Math.max(6, Math.min(card - 6, cartX - x)).toFixed(1)}px`)
+          el.style.setProperty('--bar-lead-h', `${Math.max(0, at.y * h - y - el.offsetHeight - 16).toFixed(1)}px`)
         } else {
           x = Math.max(8, Math.min(w - 180, at.x * w + (portrait ? -66 : -196)))
           y = Math.max(64, Math.min(h - 90, at.y * h + (portrait ? -30 : -26)))
@@ -158,7 +171,7 @@ const Hud = ({
 
       <div ref={speedRef} className={`bar-speed ${phase === 'spin' ? 'is-on' : ''}`} />
 
-      {phase === 'ready' && <p className="bar-prompt">{t('intro.start')}</p>}
+      {phase === 'ready' && <p className="bar-prompt">{t(coarse ? 'intro.startTouch' : 'intro.start')}</p>}
       {phase === 'aim' && (
         <p className="bar-prompt" style={{ '--bar-accent': accent }}>
           {lastRound ? t('intro.lastRound') : coarse ? t('intro.touchFire') : t('intro.aimPrompt')}

@@ -10,11 +10,14 @@
             "fr": "EXPOSITION INTERACTIVE FULL-STACK"
         },
         "description": {
-            "en": "A comprehensive digital platform for an immersive physical exhibition. This full-stack application integrates a dynamic 3D frontend with a robust PHP backend, managing everything from a real-time reservation system and online boutique to an embedded interactive game experience. Please note: A long loading time is to be expected initially.",
-            "fr": "Une plateforme numérique complète conçue pour une exposition physique immersive. Cette application full-stack intègre un frontend 3D dynamique et un backend PHP robuste, gérant un système de billetterie/réservation, une boutique en ligne, et une expérience de mini-jeu intégré. Attention : un long temps de chargement initial est à prévoir."
+            "en": "A comprehensive digital platform for an immersive physical exhibition. This full-stack application integrates a dynamic 3D frontend with a robust PHP backend, managing everything from a real-time reservation system and online boutique to an embedded interactive game experience.",
+            "fr": "Une plateforme numérique complète conçue pour une exposition physique immersive. Cette application full-stack intègre un frontend 3D dynamique et un backend PHP robuste, gérant un système de billetterie/réservation, une boutique en ligne, et une expérience de mini-jeu intégré."
         },
         "tech": "REACT - PHP MVC - CSS - JAVASCRIPT",
-        "context": "Professional / Academic Project",
+        "context": {
+            "en": "Professional / Academic Project",
+            "fr": "Projet professionnel et universitaire"
+        },
         "image": "alter-expo.webp",
         "imagePortrait": "alter-expo-portrait.webp",
         "imageSquare": "alter-expo-square.webp",
@@ -52,7 +55,10 @@
             "fr": "Une plateforme full-stack développée durant un stage à l'Atelier 21 pour porter une exposition itinérante sur l'histoire et la sobriété énergétiques. Les visiteurs parcourent des cartels interactifs, des cartes et des visualisations de données ; le back-office permet à l'équipe éditoriale de publier le contenu, gérer les partenaires et générer les supports imprimables (PDF, QR codes) depuis la même base."
         },
         "tech": "REACT 19 - NODE/EXPRESS - POSTGRESQL - JWT",
-        "context": "Professional Internship | Atelier 21",
+        "context": {
+            "en": "Professional Internship | Atelier 21",
+            "fr": "Stage professionnel | Atelier 21"
+        },
         "image": "paleo.webp",
         "imagePortrait": "paleo-portrait.webp",
         "imageSquare": "paleo-square.webp",
@@ -90,7 +96,10 @@
             "fr": "Une application de bureau pour macOS et Windows qui enregistre une vidéo, sa piste audio, sa transcription ou sa miniature à partir d'un lien collé. Une seule fenêtre : à gauche la vidéo analysée et ses options, à droite la file de téléchargements. Développée en Python avec PySide6 sur le moteur open source yt-dlp, avec un site Flask qui gère les comptes, l'abonnement annuel et l'API que l'application interroge."
         },
         "tech": "PYTHON - PYSIDE6 - YT-DLP - FLASK - POSTGRESQL",
-        "context": "Personal Project | Solo",
+        "context": {
+            "en": "Personal Project | Solo",
+            "fr": "Projet personnel | Solo"
+        },
         "image": "tubee.webp",
         "imagePortrait": "tubee-portrait.webp",
         "imageSquare": "tubee-square.webp",
@@ -128,7 +137,10 @@
             "fr": "Un outil web qui note les decks Pokémon TCG Pocket sur des critères mesurables : consistance, vitesse, énergie, résilience et sortie de dégâts. Les probabilités viennent de formules hypergéométriques exactes et d'un simulateur Monte-Carlo exécuté dans un Web Worker, et chaque sous-score est inspectable. L'outil propose aussi un constructeur de deck visuel, un classement des decks méta et un mode versus qui joue des parties simulées complètes."
         },
         "tech": "REACT 19 - TYPESCRIPT - VITE - VITEST - WEB WORKERS",
-        "context": "Personal Project | Solo",
+        "context": {
+            "en": "Personal Project | Solo",
+            "fr": "Projet personnel | Solo"
+        },
         "image": "pocket-deck-lab.webp",
         "imagePortrait": "pocket-deck-lab-portrait.webp",
         "imageSquare": "pocket-deck-lab-square.webp",
@@ -166,7 +178,10 @@
             "fr": "Réévaluation de l'expérience culinaire. Ce projet a impliqué une phase complète de recherche UX (personas, parcours utilisateurs) suivie d'un prototype interactif haute-fidélité. Il présente un système de notation fiable et une architecture de comptes utilisateur entièrement fonctionnelle."
         },
         "tech": "UX RESEARCH - FIGMA - FIGJAM - GIT",
-        "context": "Academic Project | Solo",
+        "context": {
+            "en": "Academic Project | Solo",
+            "fr": "Projet universitaire | Solo"
+        },
         "image": "restaure.webp",
         "imagePortrait": "restaure-portrait.webp",
         "imageSquare": "restaure-square.webp",
@@ -204,7 +219,10 @@
             "fr": "Une exploration approfondie de l'évolution linguistique. Ce site interactif d'une page visualise le déclin des langues mondiales et le patrimoine culturel qu'elles portent. Conçu avec une architecture de données claire et une interface significative pour donner vie à des statistiques complexes."
         },
         "tech": "JS - CSS - HTML - UI/UX",
-        "context": "Academic Project | Team of 3",
+        "context": {
+            "en": "Academic Project | Team of 3",
+            "fr": "Projet universitaire | Équipe de 3"
+        },
         "image": "orbis.webp",
         "imagePortrait": "orbis-portrait.webp",
         "imageSquare": "orbis-square.webp",
@@ -242,7 +260,10 @@
             "fr": "Un outil d'automatisation no code de bureau super polyvalent développé en Python. Il propose un mode classique intuitif pour les tâches répétitives simples, ainsi qu'un mode avancé doté d'un éditeur de timeline complexe. Cela permet aux utilisateurs de programmer, d'enregistrer et de boucler visuellement des séquences de macros précises et élaborées."
         },
         "tech": "PYTHON - GUI - AUTOMATION",
-        "context": "Personal Project | Solo",
+        "context": {
+            "en": "Personal Project | Solo",
+            "fr": "Projet personnel | Solo"
+        },
         "image": "youmagical.webp",
         "imagePortrait": "youmagical-portrait.webp",
         "imageSquare": "youmagical-square.webp",
@@ -280,7 +301,10 @@
             "fr": "Un générateur de QR codes 100% côté navigateur avec une UI soignée style glass et aurora. L'utilisateur choisit un preset, ajuste les couleurs et les dégradés, dépose un logo en drag and drop, puis exporte le résultat en PNG, SVG ou JPG. Développé sur React 18 + Vite avec la librairie qr-code-styling, et un fond Silk en Three.js pour l'ambiance."
         },
         "tech": "REACT 18 - VITE - QR-CODE-STYLING - THREE.JS",
-        "context": "Personal Project | Solo",
+        "context": {
+            "en": "Personal Project | Solo",
+            "fr": "Projet personnel | Solo"
+        },
         "image": "qrcode.webp",
         "imagePortrait": "qrcode-portrait.webp",
         "imageSquare": "qrcode-square.webp",
@@ -318,7 +342,10 @@
             "fr": "Une application single-page pour trouver concerts, expositions et sorties à Paris, alimentée par l'agenda open data de la Ville de Paris. La recherche et les filtres vivent dans l'URL : tout résultat se partage et survit au rafraîchissement ; les favoris sont enregistrés localement, sans compte. Une recherche par IA, optionnelle, traduit une envie en langage naturel en filtres, les événements affichés restant des données réelles."
         },
         "tech": "REACT 19 - TYPESCRIPT - TANSTACK QUERY - TAILWIND CSS - VITEST",
-        "context": "Personal Project | Solo",
+        "context": {
+            "en": "Personal Project | Solo",
+            "fr": "Projet personnel | Solo"
+        },
         "image": "parici.webp",
         "imagePortrait": "parici-portrait.webp",
         "imageSquare": "parici-square.webp",
@@ -356,7 +383,10 @@
             "fr": "Un éditeur qui pixelise une image sur une grille de résolution choisie, permet de la retoucher case par case, puis exporte un PNG à fond transparent. Pinceaux gomme et restauration, gomme magique avec tolérance, suppression d'une couleur et réduction de palette optionnelle. Tout s'exécute dans le navigateur : les images ne quittent pas l'appareil."
         },
         "tech": "REACT 18 - TYPESCRIPT - CANVAS - VITE",
-        "context": "Personal Project | Solo",
+        "context": {
+            "en": "Personal Project | Solo",
+            "fr": "Projet personnel | Solo"
+        },
         "image": "pixelate-studio.webp",
         "imagePortrait": "pixelate-studio-portrait.webp",
         "imageSquare": "pixelate-studio-square.webp",
@@ -394,7 +424,10 @@
             "fr": "Vingt inspirations placées sur un graphe : en abscisse l'émotion qu'elles procurent, en ordonnée la part du travail qui y fait appel. Chaque point ouvre une fiche avec un texte, des images tramées, parfois un extrait sonore et des liens vers l'œuvre. Les images sont tramées en 1 bit dans un canvas, et le fond est un shader tramé animé qui se met en pause quand une fiche est ouverte."
         },
         "tech": "REACT 19 - VITE - MOTION - THREE.JS - CANVAS",
-        "context": "Academic Project | Solo",
+        "context": {
+            "en": "Academic Project | Solo",
+            "fr": "Projet universitaire | Solo"
+        },
         "image": "inspirations.webp",
         "imagePortrait": "inspirations-portrait.webp",
         "imageSquare": "inspirations-square.webp",
@@ -432,7 +465,10 @@
             "fr": "Un service de surveillance pour les agences web et les infogéreurs qui gèrent des dizaines de domaines clients. Il lit le certificat TLS servi par chaque adresse IPv4 et IPv6 d'un nom d'hôte, ce qui repère un renouvellement déployé sur un serveur mais pas sur l'autre, et suit l'expiration des domaines par RDAP ainsi que les changements DNS confirmés deux fois. Les alertes partent par e-mail ou webhook, en français ou en anglais."
         },
         "tech": "TYPESCRIPT - NODE.JS - HONO - SQLITE - DOCKER",
-        "context": "Personal Project | Solo",
+        "context": {
+            "en": "Personal Project | Solo",
+            "fr": "Projet personnel | Solo"
+        },
         "image": "renewproof.webp",
         "imagePortrait": "renewproof-portrait.webp",
         "imageSquare": "renewproof-square.webp",
@@ -470,7 +506,10 @@
             "fr": "Un jeu Roblox en développement qui mêle collection d'unités, tower defense et progression RPG dans un univers de fantasy médiévale sombre. Écrit de zéro en Luau strict, il repose sur un serveur autoritaire : le client n'envoie que des intentions, le serveur valide le combat, l'économie et les récompenses. Tout le contenu vit dans des registres de données : une nouvelle unité, un monstre ou un niveau est une entrée de plus, sans toucher aux écrans."
         },
         "tech": "LUAU - ROBLOX STUDIO - ROJO - WALLY - NODE.JS",
-        "context": "Personal Project | Solo",
+        "context": {
+            "en": "Personal Project | Solo",
+            "fr": "Projet personnel | Solo"
+        },
         "image": "a-small-tower-defense.webp",
         "imagePortrait": "a-small-tower-defense-portrait.webp",
         "imageSquare": "a-small-tower-defense-square.webp",
@@ -508,7 +547,10 @@
             "fr": "Un site de cours protégé par mot de passe pour un professeur de physique-chimie de collège et lycée. Les élèves ouvrent leur niveau, puis ses thèmes, cours, TP et devoirs avec leurs documents. Le professeur gère tout depuis un back-office sans code : niveaux, thèmes, cours partagés entre plusieurs thèmes, dépôt de fichiers, publication programmée et palette de couleurs du site."
         },
         "tech": "NEXT.JS 16 - TYPESCRIPT - POSTGRESQL - DRIZZLE - VERCEL BLOB",
-        "context": "Client Project | Solo",
+        "context": {
+            "en": "Client Project | Solo",
+            "fr": "Projet client | Solo"
+        },
         "image": "physique-chimie.webp",
         "imagePortrait": "physique-chimie-portrait.webp",
         "imageSquare": "physique-chimie-square.webp",
@@ -546,7 +588,10 @@
             "fr": "Un hub personnel auto-hébergé pour l'activité freelance : contacts, organisations, projets, interactions et tâches, avec une inbox unifiée, un calendrier, des notes et des documents, accessible depuis n'importe quel appareil. Né d'un fork du CRM interne de l'Atelier 21, il est recentré sur un usage personnel. Projet en cours."
         },
         "tech": "TYPESCRIPT - EXPRESS - POSTGRESQL - REACT - TANSTACK QUERY",
-        "context": "Personal Project | Solo",
+        "context": {
+            "en": "Personal Project | Solo",
+            "fr": "Projet personnel | Solo"
+        },
         "image": "cockpit.webp",
         "imagePortrait": "cockpit-portrait.webp",
         "imageSquare": "cockpit-square.webp",
@@ -584,7 +629,10 @@
             "fr": "Un prototype de jeu d'ambiance par associations d'idées, dans le navigateur, pour des groupes de trois à douze amis. À chaque manche, un joueur voit le nom d'un autre et une catégorie, et écrit ce que cette personne lui évoque ; les associations s'affichent ensuite anonymement et chacun devine de qui elles parlent. Salon, minuteur, trois modes de jeu et score fonctionnent sur un seul appareil ; le jeu en ligne n'est pas encore construit."
         },
         "tech": "HTML - TAILWIND CSS - JAVASCRIPT - LUCIDE",
-        "context": "Personal Project | Solo",
+        "context": {
+            "en": "Personal Project | Solo",
+            "fr": "Projet personnel | Solo"
+        },
         "image": "teamtrip.webp",
         "imagePortrait": "teamtrip-portrait.webp",
         "imageSquare": "teamtrip-square.webp",
@@ -623,7 +671,10 @@
             "fr": "Un jeu de rythme en Three.js dans un décor synthwave : des sphères roulent sur les lignes d'une grille et se frappent au clavier quand elles atteignent les anneaux. Les notes ne sont pas écrites à la main, elles sont déduites du morceau choisi par le joueur : détection des attaques, suivi du tempo, puis placement sur une grille de doubles croches. Le relief réagit au son, celui du morceau ou du microphone."
         },
         "tech": "THREE.JS - JAVASCRIPT - WEB AUDIO API - GLSL - VITE",
-        "context": "Academic Project | Solo",
+        "context": {
+            "en": "Academic Project | Solo",
+            "fr": "Projet universitaire | Solo"
+        },
         "image": "neon-horizon.webp",
         "imagePortrait": "neon-horizon-portrait.webp",
         "imageSquare": "neon-horizon-square.webp",
@@ -661,7 +712,10 @@
             "fr": "Un outil haute performance pour la scène compétitive Roblox. J'ai rétro-ingénié des mécaniques de jeu complexes pour créer un simulateur de dégâts en temps réel. Utilisé par une communauté e-sports internationale pour optimiser les stratégies via des tableaux dynamiques et une logique JS précise."
         },
         "tech": "JS - THREE.JS - GOOGLE SHEETS API",
-        "context": "Collaborative Project | International Team",
+        "context": {
+            "en": "Collaborative Project | International Team",
+            "fr": "Projet collaboratif | Équipe internationale"
+        },
         "image": "astdx.webp",
         "imagePortrait": "astdx-portrait.webp",
         "imageSquare": "astdx-square.webp",
@@ -699,7 +753,10 @@
             "fr": "Un outil de recensement et de comparaison conçu pour les joueurs professionnels de tower defense. Contrairement à un simple wiki, ce projet se concentre sur l'architecture backend, utilisant une base de données SQL robuste et PHP pour organiser des statistiques d'unités complexes pour une analyse stratégique de haut niveau."
         },
         "tech": "PHP - SQL - DATABASE ARCHITECTURE",
-        "context": "Academic Project | Backend Focus",
+        "context": {
+            "en": "Academic Project | Backend Focus",
+            "fr": "Projet universitaire | Orienté back-end"
+        },
         "image": "astr.webp",
         "imagePortrait": "astr-portrait.webp",
         "imageSquare": "astr-square.webp",
@@ -737,7 +794,10 @@
             "fr": "Une refonte visuelle stratégique pour la ville d'Hendaye. Ce projet a comblé le fossé entre communication institutionnelle et design web moderne. J'ai développé une charte graphique cohérente, des supports print promotionnels et une interface web haute-fidélité pour revitaliser l'image de la ville."
         },
         "tech": "FIGMA - PHOTOSHOP - ILLUSTRATOR",
-        "context": "Academic Project | Design Focus",
+        "context": {
+            "en": "Academic Project | Design Focus",
+            "fr": "Projet universitaire | Orienté design"
+        },
         "image": "campain.webp",
         "imagePortrait": "campain-portrait.webp",
         "imageSquare": "campain-square.webp",
@@ -775,7 +835,10 @@
             "fr": "Un voyage immersif dans un monde souterrain futuriste low-tech. Au-delà du récit, j'ai conçu un système d'authentification sécurisé personnalisé et un moteur narratif à embranchements. Développé comme projet passion personnel, gérant tout de l'univers à déploiement full-stack."
         },
         "tech": "PHP - JAVASCRIPT - SQL - PHOTOSHOP",
-        "context": "Personal Project | Solo",
+        "context": {
+            "en": "Personal Project | Solo",
+            "fr": "Projet personnel | Solo"
+        },
         "image": "horus.webp",
         "imagePortrait": "horus-portrait.webp",
         "imageSquare": "horus-square.webp",
@@ -813,7 +876,10 @@
             "fr": "Une galerie numérique explorant le thème du Chaos à travers le son et le mouvement. Ce projet se concentre sur l'intersection entre narration artistique et expérimentation front-end, utilisant des tensions rythmiques et des paysages visuels contrastés pour guider les émotions de l'utilisateur."
         },
         "tech": "FRONT-END DEV - JS - WEB AUDIO",
-        "context": "Academic Project | Solo",
+        "context": {
+            "en": "Academic Project | Solo",
+            "fr": "Projet universitaire | Solo"
+        },
         "image": "museorium.webp",
         "imagePortrait": "museorium-portrait.webp",
         "imageSquare": "museorium-square.webp",
@@ -851,7 +917,10 @@
             "fr": "Un projet de première année de MMI (SAÉ 1.05) autour d'une question : comment le chaos apporte-t-il la lumière ? Six morceaux, de Moondog à Daft Punk, sont empilés en vinyles au bord de la page ; un clic pose le disque sur la platine en pixel art, ouvre sa fiche et permet de l'écouter. Un formulaire permet aussi aux visiteurs de proposer leur propre morceau, envoyé à l'API du cours."
         },
         "tech": "HTML - CSS - JAVASCRIPT - JSON",
-        "context": "Academic Project | Solo",
+        "context": {
+            "en": "Academic Project | Solo",
+            "fr": "Projet universitaire | Solo"
+        },
         "image": "galerie-musicale.webp",
         "imagePortrait": "galerie-musicale-portrait.webp",
         "imageSquare": "galerie-musicale-square.webp",
@@ -889,7 +958,10 @@
             "fr": "Un hommage cinématographique à l'art urbain contemporain. J'ai co-réalisé et monté une bande-annonce fictive inspirée de l'univers de Banksy. Ce projet a équilibré narration créative et contraintes techniques, du tournage sur site aux effets visuels en post-production."
         },
         "tech": "VIDEO PRODUCTION - EDITING - STORYBOARDING",
-        "context": "Academic Project | Team of 2",
+        "context": {
+            "en": "Academic Project | Team of 2",
+            "fr": "Projet universitaire | Équipe de 2"
+        },
         "image": "street-dreams.webp",
         "imagePortrait": "street-dreams-portrait.webp",
         "imageSquare": "street-dreams-square.webp",
@@ -927,7 +999,10 @@
             "fr": "Une plateforme éducative engageante développée lors du hackathon Nuit de l'Info 2025. Le projet aborde l'autonomie numérique dans les écoles, les aidant à résister à la dépendance aux Big Tech via les principes NIRD (Numérique Inclusif, Responsable et Durable). Propose du contenu interactif, des jeux et des ressources pour accompagner la transition vers Linux et les solutions open-source."
         },
         "tech": "JAVASCRIPT - THREE.JS",
-        "context": "Dev Night 2025 | Team Project",
+        "context": {
+            "en": "Dev Night 2025 | Team Project",
+            "fr": "Nuit de l'Info 2025 | Projet en équipe"
+        },
         "image": "nuit-info.webp",
         "imagePortrait": "nuit-info-portrait.webp",
         "imageSquare": "nuit-info-square.webp",
@@ -965,7 +1040,10 @@
             "fr": "Un jeu de combat multijoueur au tour par tour en temps réel incluant des modes 1v1 et 5v5. Le projet dispose d'une architecture PHP MVC sur mesure, d'une gestion complète d'équipes de héros, d'un matchmaking automatisé et d'une logique de combat dynamique."
         },
         "tech": "PHP MVC - SQL - JAVASCRIPT",
-        "context": "Personal Project | Solo",
+        "context": {
+            "en": "Personal Project | Solo",
+            "fr": "Projet personnel | Solo"
+        },
         "image": "horus-b-a.webp",
         "imagePortrait": "horus-b-a-portrait.webp",
         "imageSquare": "horus-b-a-square.webp",
@@ -1004,7 +1082,10 @@
             "fr": "Une expérience web 3D en temps réel développée avec Three.js. Ce projet se concentre sur la manière la plus simple et efficace et transmettre une impression de vitesse. De plus, il intègre une architecture de base de données (Firebase) pour synchroniser les données des utilisateurs et maintenir un environnement en ligne persistant."
         },
         "tech": "THREE.JS - JAVASCRIPT - FIREBASE",
-        "context": "Academic / Personal Project",
+        "context": {
+            "en": "Academic / Personal Project",
+            "fr": "Projet universitaire et personnel"
+        },
         "image": "speed-chaser.webp",
         "imagePortrait": "speed-chaser-portrait.webp",
         "imageSquare": "speed-chaser-square.webp",
@@ -1043,7 +1124,10 @@
             "fr": "Un jeu du pendu repensé comme une expérience de cracking sur terminal cyber. Développé en React 19 + Vite avec un fond shader OGL, un badge opérateur 3D draggable propulsé par React Three Fiber + Rapier, et quatre modes de jeu distincts (brute force, streak, timer, mind game). Les mots sont récupérés via une API distante avec timeout réseau et fallback local FR/EN pour une résilience totale."
         },
         "tech": "REACT - THREE.JS - VITE - OGL",
-        "context": "Personal Project | Solo",
+        "context": {
+            "en": "Personal Project | Solo",
+            "fr": "Projet personnel | Solo"
+        },
         "image": "hangman.webp",
         "imagePortrait": "hangman-portrait.webp",
         "imageSquare": "hangman-square.webp",

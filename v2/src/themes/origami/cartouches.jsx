@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import ContributionGraph from '../../components/ContributionGraph'
-import CoverLetterModal from '../../components/CoverLetterModal'
 // The graph's own styles live with the neon block that first used it
 import '../../components/GitHubActivity.css'
 import projects from '../../data/projects.json'
@@ -40,7 +39,7 @@ export const HeroCartouche = ({ onOpenQuote, goTo, immersive }) => {
   )
 }
 
-const SKILL_LABELS = { Languages: 'about.languages', Frameworks: 'about.frameworks' }
+const SKILL_LABELS = { Languages: 'about.languages', Frameworks: 'about.frameworks', Tooling: 'about.tools' }
 
 export const AboutCartouche = () => {
   const { t } = useI18n()
@@ -160,8 +159,6 @@ export const GamesCartouche = ({ lang }) => {
  */
 export const TestimonialsCartouche = ({ lit }) => {
   const { t } = useI18n()
-  const [letterOpen, setLetterOpen] = useState(false)
-  const closeLetter = useCallback(() => setLetterOpen(false), [])
   const litRef = useRef(null)
 
   useEffect(() => {
@@ -190,16 +187,11 @@ export const TestimonialsCartouche = ({ lit }) => {
         )
       })}
       <div className="ori-actions">
-        <a className="ori-btn" href={`mailto:${EMAIL}?subject=Let's work together!`}>{t('testimonials.cta')}</a>
+        <a className="ori-btn" href={`mailto:${EMAIL}?subject=${encodeURIComponent(t('testimonials.mailSubject'))}`}>{t('testimonials.cta')}</a>
         <a className="ori-link" href={asset('assets/documents/CV-20260615-RM.pdf')} download>
           {t('testimonials.cv')} <span aria-hidden="true">↓</span>
         </a>
-        <button type="button" className="ori-link" onClick={() => setLetterOpen(true)} aria-haspopup="dialog" aria-expanded={letterOpen}>
-          {t('testimonials.coverLetter')} <span aria-hidden="true">↓</span>
-        </button>
-      </div>
-      <CoverLetterModal open={letterOpen} onClose={closeLetter} />
-    </>
+      </div>    </>
   )
 }
 

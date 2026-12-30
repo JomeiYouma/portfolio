@@ -6,6 +6,7 @@ import { asset } from '../../../utils/asset'
 const GROUP_LABELS = {
   Languages: 'about.languages',
   Frameworks: 'about.frameworks',
+  Tooling: 'about.tools',
 }
 
 const About = ({ number }) => {

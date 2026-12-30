@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
+import { useDialog } from '../hooks/useDialog'
 import { useI18n } from '../hooks/useI18n'
 
 const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT
@@ -15,36 +16,64 @@ const initialState = {
   message: '',
 }
 
+const FIELD_ID = { name: 'quote-name', email: 'quote-email', message: 'quote-message' }
+const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
+// Keys of quoteForm.errors, in the order the fields appear
+const validate = ({ name, email, message }) => {
+  const errors = {}
+  if (!name.trim()) errors.name = 'name'
+  if (!email.trim()) errors.email = 'email'
+  else if (!EMAIL_SHAPE.test(email.trim())) errors.email = 'emailFormat'
+  if (!message.trim()) errors.message = 'message'
+  return errors
+}
+
 const QuoteFormModal = ({ isOpen, onClose, initialProjectType }) => {
   const { t } = useI18n()
   const [values, setValues] = useState(initialState)
   const [status, setStatus] = useState('idle')
   const [errorMsg, setErrorMsg] = useState('')
+  const [errors, setErrors] = useState({})
   const closeRef = useRef(null)
-  const previousFocusRef = useRef(null)
 
   useEffect(() => {
     if (!isOpen) return
-    previousFocusRef.current = document.activeElement
     setValues((v) => ({ ...v, projectType: initialProjectType || v.projectType }))
     setStatus('idle')
     setErrorMsg('')
-    document.body.classList.add('is-modal-open')
-    const onKey = (e) => { if (e.key === 'Escape') onClose() }
-    window.addEventListener('keydown', onKey)
-    requestAnimationFrame(() => closeRef.current?.focus())
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.classList.remove('is-modal-open')
-      previousFocusRef.current?.focus?.()
-    }
-  }, [isOpen, initialProjectType, onClose])
+    setErrors({})
+  }, [isOpen, initialProjectType])
+  useDialog(isOpen, onClose, closeRef)
 
-  const update = (key) => (e) => setValues((v) => ({ ...v, [key]: e.target.value }))
+  const update = (key) => (e) => {
+    setValues((v) => ({ ...v, [key]: e.target.value }))
+    setErrors((current) => (current[key] ? { ...current, [key]: undefined } : current))
+  }
+
+  // Ties a required field to its message for assistive tech
+  const requiredProps = (key) => ({
+    id: FIELD_ID[key],
+    required: true,
+    'aria-invalid': errors[key] ? true : undefined,
+    'aria-describedby': errors[key] ? `${FIELD_ID[key]}-error` : undefined,
+  })
+  const fieldError = (key) => errors[key] && (
+    <p id={`${FIELD_ID[key]}-error`} className="quote-field-error">{t(`quoteForm.errors.${errors[key]}`)}</p>
+  )
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (status === 'loading') return
+    const found = validate(values)
+    setErrors(found)
+    const firstInvalid = Object.keys(found)[0]
+    if (firstInvalid) {
+      setStatus('idle')
+      // Once the messages are rendered, so that the field is announced with its own
+      requestAnimationFrame(() => document.getElementById(FIELD_ID[firstInvalid])?.focus())
+      return
+    }
     setStatus('loading')
     setErrorMsg('')
     try {
@@ -54,12 +83,12 @@ const QuoteFormModal = ({ isOpen, onClose, initialProjectType }) => {
         method: 'POST',
         headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: values.name,
-          email: values.email,
+          name: values.name.trim(),
+          email: values.email.trim(),
           projectType: projectLabel,
           budget: values.budget,
           timeline: values.timeline,
-          message: values.message,
+          message: values.message.trim(),
           _subject: subject,
         }),
       })
@@ -123,29 +152,33 @@ const QuoteFormModal = ({ isOpen, onClose, initialProjectType }) => {
               </div>
             ) : (
               <form className="quote-form" onSubmit={handleSubmit} noValidate>
-                <label className="quote-field">
-                  <span>{t('quoteForm.name')}</span>
+                <p className="quote-form-hint">{t('quoteForm.requiredHint')}</p>
+
+                <div className="quote-field">
+                  <label htmlFor={FIELD_ID.name}>{t('quoteForm.name')} *</label>
                   <input
+                    {...requiredProps('name')}
                     type="text"
-                    required
                     autoComplete="name"
                     value={values.name}
                     onChange={update('name')}
                     className="cursor-target"
                   />
-                </label>
+                  {fieldError('name')}
+                </div>
 
-                <label className="quote-field">
-                  <span>{t('quoteForm.email')}</span>
+                <div className="quote-field">
+                  <label htmlFor={FIELD_ID.email}>{t('quoteForm.email')} *</label>
                   <input
+                    {...requiredProps('email')}
                     type="email"
-                    required
                     autoComplete="email"
                     value={values.email}
                     onChange={update('email')}
                     className="cursor-target"
                   />
-                </label>
+                  {fieldError('email')}
+                </div>
 
                 <label className="quote-field">
                   <span>{t('quoteForm.projectType')}</span>
@@ -185,16 +218,17 @@ const QuoteFormModal = ({ isOpen, onClose, initialProjectType }) => {
                   </label>
                 </div>
 
-                <label className="quote-field">
-                  <span>{t('quoteForm.message')}</span>
+                <div className="quote-field">
+                  <label htmlFor={FIELD_ID.message}>{t('quoteForm.message')} *</label>
                   <textarea
+                    {...requiredProps('message')}
                     rows={5}
-                    required
                     value={values.message}
                     onChange={update('message')}
                     className="cursor-target"
                   />
-                </label>
+                  {fieldError('message')}
+                </div>
 
                 <p className="quote-form-privacy">{t('quoteForm.privacy')}</p>
 

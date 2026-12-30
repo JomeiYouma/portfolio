@@ -1,28 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
+import { useDialog } from '../hooks/useDialog'
 import { useI18n } from '../hooks/useI18n'
 
 const LegalModal = ({ isOpen, onClose, tab: initialTab = 'legal' }) => {
   const { t } = useI18n()
   const [tab, setTab] = useState(initialTab)
   const closeRef = useRef(null)
-  const previousFocusRef = useRef(null)
 
   useEffect(() => {
     if (!isOpen) return
     setTab(initialTab)
-    previousFocusRef.current = document.activeElement
-    document.body.classList.add('is-modal-open')
-    const onKey = (e) => { if (e.key === 'Escape') onClose() }
-    window.addEventListener('keydown', onKey)
-    requestAnimationFrame(() => closeRef.current?.focus())
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.classList.remove('is-modal-open')
-      previousFocusRef.current?.focus?.()
-    }
-  }, [isOpen, initialTab, onClose])
+  }, [isOpen, initialTab])
+  useDialog(isOpen, onClose, closeRef)
 
   if (!isOpen) return null
 

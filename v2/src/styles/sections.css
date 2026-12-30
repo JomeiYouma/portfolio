@@ -532,7 +532,8 @@
   gap: 5px;
 }
 
-.quote-field > span {
+.quote-field > span,
+.quote-field > label {
   font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.16em;
@@ -559,6 +560,21 @@
   outline: none;
   border-color: var(--accent);
   background: rgba(0, 255, 179, 0.04);
+}
+
+.quote-field [aria-invalid="true"] { border-color: var(--accent-red); }
+
+/* Scoped on the form to win over the generic `.modal-content p` */
+.quote-form .quote-field-error,
+.quote-form .quote-form-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+/* The red stays on the field's border: as text it is too pale on light themes */
+.quote-form .quote-field-error {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .quote-field-row {
@@ -1447,6 +1463,12 @@ body.inside-games-screen .target-cursor-wrapper { opacity: 0; }
 ═══════════════════════════════════════ */
 .services-section .section-heading {
   margin-bottom: clamp(16px, 2vh, 28px);
+}
+
+/* The last row stops above the fixed
+   controls and legal links, at the end of the scroll on a short screen */
+@media (min-width: 769px) {
+  .services-section .section-inner { padding-bottom: 76px; }
 }
 
 .services-title-row {

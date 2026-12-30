@@ -119,7 +119,7 @@ const Hero = () => {
                 <p>raphael.madore.pro@mailo.com</p>
               </div>
               <div>
-                <p className="hero-card-label">Location</p>
+                <p className="hero-card-label">{t('hero.locationLabel')}</p>
                 <p>{t('hero.location')}</p>
               </div>
             </div>

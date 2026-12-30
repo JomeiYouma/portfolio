@@ -1,6 +1,9 @@
 import { motion, useReducedMotion } from 'motion/react'
 
 const baseTransition = { duration: 0.7, ease: [0.22, 1, 0.36, 1] }
+// No inset at the bottom: it would never reveal the last row of a page on a
+// short screen, where that row cannot scroll any higher
+const VIEWPORT = { once: true, margin: '-12% 0px 0px 0px' }
 
 /**
  * Reveal — fade + slide-up on first scroll into view.
@@ -29,7 +32,7 @@ const Reveal = ({
         className={className}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, margin: '-12% 0px' }}
+        viewport={VIEWPORT}
         variants={{
           hidden: {},
           show: { transition: { staggerChildren: 0.08, delayChildren: delay } },
@@ -46,7 +49,7 @@ const Reveal = ({
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-12% 0px' }}
+      viewport={VIEWPORT}
       transition={{ ...baseTransition, delay }}
       {...rest}
     >

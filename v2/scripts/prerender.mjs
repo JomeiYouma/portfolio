@@ -81,6 +81,10 @@ try {
     if (msg.type() === 'error') console.error('[browser]', msg.text())
   })
 
+  // The snapshot is what search engines read, under French metadata: do not let
+  // the language of the build machine decide
+  await page.evaluateOnNewDocument(() => localStorage.setItem('preferred-language', 'fr'))
+
   const url = `http://localhost:${PORT}${BASE}`
   console.log(`Loading ${url}`)
   await page.goto(url, { waitUntil: 'networkidle0', timeout: 30000 })
@@ -97,6 +101,9 @@ try {
     document.querySelectorAll('body > .target-cursor-wrapper').forEach((el) => el.remove())
     document.body.style.removeProperty('cursor')
     if (!document.body.getAttribute('style')) document.body.removeAttribute('style')
+    // utils/perf.js tags the build machine; each visitor's browser decides for itself
+    document.documentElement.classList.remove('low-perf')
+    if (!document.documentElement.className) document.documentElement.removeAttribute('class')
   })
 
   const html = await page.content()

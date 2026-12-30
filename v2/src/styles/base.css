@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Tektur:wght@400..900&display=swap');
+@import '@fontsource-variable/orbitron/wght.css';
+@import '@fontsource-variable/tektur/wght.css';
 
 @font-face {
   font-family: "Punc";
@@ -37,9 +38,9 @@
   --shadow-glow:  0 0 40px rgba(0, 255, 179, 0.15);
   --container:    1400px;
   --font-main:    "Punc", sans-serif;
-  --font-display: "Tektur", sans-serif;
-  --font-body:    "Orbitron", sans-serif;
-  --font-mono:    "Orbitron", monospace;
+  --font-display: "Tektur Variable", sans-serif;
+  --font-body:    "Orbitron Variable", sans-serif;
+  --font-mono:    "Orbitron Variable", monospace;
   --nav-height:   80px;
   --nav-height-mobile: 56px;
   --grid-size:    48px;

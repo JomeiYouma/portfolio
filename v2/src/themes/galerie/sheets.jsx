@@ -1,6 +1,4 @@
-import { useCallback, useState } from 'react'
 import ContributionGraph from '../../components/ContributionGraph'
-import CoverLetterModal from '../../components/CoverLetterModal'
 // The graph's own styles live with the neon block that first used it
 import '../../components/GitHubActivity.css'
 import { projects } from '../../data/projects'
@@ -32,7 +30,7 @@ export const HeroSheet = ({ onOpenQuote, goTo }) => {
   )
 }
 
-const SKILL_LABELS = { Languages: 'about.languages', Frameworks: 'about.frameworks' }
+const SKILL_LABELS = { Languages: 'about.languages', Frameworks: 'about.frameworks', Tooling: 'about.tools' }
 
 export const AboutSheet = () => {
   const { t } = useI18n()
@@ -114,8 +112,6 @@ const QUOTES = ['navy', 'eric', 'caroline']
 
 export const TestimonialsSheet = () => {
   const { t } = useI18n()
-  const [letterOpen, setLetterOpen] = useState(false)
-  const closeLetter = useCallback(() => setLetterOpen(false), [])
   return (
     <>
       <p className="ga-lead">{t('testimonials.intro')}</p>
@@ -128,16 +124,11 @@ export const TestimonialsSheet = () => {
         </figure>
       ))}
       <div className="ga-actions">
-        <a className="ga-btn" href="mailto:raphael.madore.pro@mailo.com?subject=Let's work together!">{t('testimonials.cta')}</a>
+        <a className="ga-btn" href={`mailto:raphael.madore.pro@mailo.com?subject=${encodeURIComponent(t('testimonials.mailSubject'))}`}>{t('testimonials.cta')}</a>
         <a className="ga-link" href={asset('assets/documents/CV-20260615-RM.pdf')} download>
           {t('testimonials.cv')} <span aria-hidden="true">↓</span>
         </a>
-        <button type="button" className="ga-link" onClick={() => setLetterOpen(true)} aria-haspopup="dialog" aria-expanded={letterOpen}>
-          {t('testimonials.coverLetter')} <span aria-hidden="true">↓</span>
-        </button>
-      </div>
-      <CoverLetterModal open={letterOpen} onClose={closeLetter} />
-    </>
+      </div>    </>
   )
 }
 

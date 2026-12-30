@@ -2,9 +2,10 @@ import { useI18n } from '../hooks/useI18n'
 import FooterLine from '../components/FooterLine'
 import GitHubActivity from '../components/GitHubActivity'
 import GlowCard from '../components/GlowCard'
+import LegalLinks from '../components/LegalLinks'
 import Reveal from '../components/Reveal'
 
-const Contact = () => {
+const Contact = ({ onOpenLegal }) => {
   const { t } = useI18n()
 
   const cards = [
@@ -52,6 +53,7 @@ const Contact = () => {
         <Reveal as="div" className="contact-right" delay={0.15}>
           <GitHubActivity />
         </Reveal>
+        <LegalLinks onOpenLegal={onOpenLegal} className="is-inline" />
       </div>
     </section>
   )

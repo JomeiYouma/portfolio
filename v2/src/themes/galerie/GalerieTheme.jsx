@@ -15,6 +15,7 @@ import { IS_LOW_PERF } from '../../utils/perf'
 import FloorPlan from './FloorPlan'
 import { useMediaQuery, useViewportWidth } from '../../hooks/useMediaQuery'
 import { PALETTE } from './room'
+import RoomNav from './RoomNav'
 import { AboutSheet, ContactSheet, GamesSheet, HeroSheet, ProjectsSheet, ServicesSheet, TestimonialsSheet } from './sheets'
 
 // three.js only loads when the 3D view is actually shown
@@ -180,14 +181,6 @@ const GalerieTheme = ({ lang, onOpenQuote, onOpenLegal, controlsProps }) => {
     return () => window.removeEventListener('keydown', onKey)
   }, [immersive, entered, turn, leave])
 
-  // Escape also closes the project dialog (it only has its own button)
-  useEffect(() => {
-    if (openProject === null) return undefined
-    const onKey = (e) => { if (e.key === 'Escape') setOpenProject(null) }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [openProject])
-
   // Entering a room (or changing room while inside) moves focus to its title;
   // stepping back out returns it to the cartel. Merely turning in the rotunda
   // leaves focus where it is, so the arrows can be pressed repeatedly.
@@ -227,22 +220,13 @@ const GalerieTheme = ({ lang, onOpenQuote, onOpenLegal, controlsProps }) => {
   const bar = (
     <header className="ga-bar">
       <button type="button" className="ga-brand" onClick={() => goTo(0)}>Raphaël Madoré</button>
-      <nav className="ga-nav" aria-label={t('accessibility.mainNav')}>
-        <ol>
-          {rooms.map((item) => (
-            <li key={item.id}>
-              <button
-                type="button"
-                aria-current={item.index === (immersive ? room : planRoom) ? 'location' : undefined}
-                onClick={() => goTo(item.index)}
-              >
-                <span className="ga-nav-num" aria-hidden="true">{roomNumber(item.index)}</span>
-                {item.label}
-              </button>
-            </li>
-          ))}
-        </ol>
-      </nav>
+      <RoomNav
+        rooms={rooms}
+        current={immersive ? room : planRoom}
+        onSelect={goTo}
+        roomNumber={roomNumber}
+        label={t('accessibility.mainNav')}
+      />
       {can3d && (
         <button type="button" className="ga-mode" onClick={() => setPrefers3d((value) => !value)}>
           {immersive ? t('galerie.viewPlan') : t('galerie.view3d')}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import SectionHead from '../components/SectionHead'
 import ProjectDetailModal from '../../../components/ProjectDetailModal'
 import { projects } from '../../../data/projects'
@@ -24,14 +24,6 @@ const Projects = ({ number, lang }) => {
     setLastIndex(index)
     setOpenIndex(index)
   }
-
-  // Close the detail dialog on Escape (the dialog itself only has its button)
-  useEffect(() => {
-    if (openIndex === null) return undefined
-    const onKey = (e) => { if (e.key === 'Escape') setOpenIndex(null) }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [openIndex])
 
   const toggleAll = () => {
     // Folding the list back removes most of what is on screen: return to its top

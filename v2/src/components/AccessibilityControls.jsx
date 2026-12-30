@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../hooks/useI18n'
+import LegalLinks from './LegalLinks'
 
 // Touch and pen have no Shift key: holding the button this long switches theme instead
 const LONG_PRESS_MS = 550
@@ -105,31 +106,7 @@ const AccessibilityControls = ({ lang, onToggleLang, contrastActive, onToggleCon
       >
         <span aria-hidden="true">{lang === 'en' ? 'FR' : 'ENG'}</span>
       </button>
-      {onOpenLegal && (
-        <div className="legal-pills" aria-label={t('legal.legal.tab')}>
-          <button
-            type="button"
-            className="legal-pill cursor-target"
-            onClick={() => onOpenLegal('legal')}
-          >
-            {t('legal.legal.short') || t('legal.legal.tab')}
-          </button>
-          <button
-            type="button"
-            className="legal-pill cursor-target"
-            onClick={() => onOpenLegal('terms')}
-          >
-            {t('legal.terms.short') || t('legal.terms.tab')}
-          </button>
-          <button
-            type="button"
-            className="legal-pill cursor-target"
-            onClick={() => onOpenLegal('privacy')}
-          >
-            {t('legal.privacy.short') || t('legal.privacy.tab')}
-          </button>
-        </div>
-      )}
+      {onOpenLegal && <LegalLinks onOpenLegal={onOpenLegal} />}
     </div>
   )
 }

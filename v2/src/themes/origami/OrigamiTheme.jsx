@@ -145,14 +145,6 @@ const OrigamiTheme = ({ lang, contrastActive, onOpenQuote, onOpenLegal, controls
     setTip((current) => (current === label ? current : label))
   }, [])
 
-  // Escape closes the project dialog (it only has its own button)
-  useEffect(() => {
-    if (openProject === null) return undefined
-    const onKey = (e) => { if (e.key === 'Escape') setOpenProject(null) }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [openProject])
-
   const stations = STATIONS.map((station) => ({
     ...station,
     label: lang === 'fr' ? station.labelFr : station.label,

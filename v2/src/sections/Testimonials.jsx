@@ -1,6 +1,4 @@
-import { useState, useCallback } from 'react'
 import { useI18n } from '../hooks/useI18n'
-import CoverLetterModal from '../components/CoverLetterModal'
 import GlowCard from '../components/GlowCard'
 import MagneticButton from '../components/MagneticButton'
 import Reveal from '../components/Reveal'
@@ -8,8 +6,6 @@ import { asset } from '../utils/asset'
 
 const Testimonials = () => {
   const { t } = useI18n()
-  const [showModal, setShowModal] = useState(false)
-  const closeModal = useCallback(() => setShowModal(false), [])
 
   const testimonials = [
     { key: 'navy' },
@@ -46,7 +42,7 @@ const Testimonials = () => {
         <Reveal as="div" className="testimonials-cta" delay={0.1}>
           <MagneticButton
             as="a"
-            href="mailto:raphael.madore.pro@mailo.com?subject=Let's work together!"
+            href={`mailto:raphael.madore.pro@mailo.com?subject=${encodeURIComponent(t('testimonials.mailSubject'))}`}
             className="btn primary cursor-target"
           >
             {t('testimonials.cta')}
@@ -59,20 +55,9 @@ const Testimonials = () => {
             >
               <span className="icon" aria-hidden="true">⤓</span> {t('testimonials.cv')}
             </a>
-            <button
-              type="button"
-              className="download-item cursor-target"
-              onClick={() => setShowModal(true)}
-              aria-haspopup="dialog"
-              aria-expanded={showModal}
-            >
-              <span className="icon" aria-hidden="true">⤓</span> {t('testimonials.coverLetter')}
-            </button>
           </div>
         </Reveal>
       </div>
-
-      <CoverLetterModal open={showModal} onClose={closeModal} />
     </section>
   )
 }
