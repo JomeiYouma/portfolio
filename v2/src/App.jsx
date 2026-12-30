@@ -90,6 +90,7 @@ function App() {
             contrastActive={contrastActive}
             onOpenQuote={openQuote}
             onOpenLegal={openLegal}
+            onPickTheme={setTheme}
             controlsProps={controlsProps}
           />
         </Suspense>

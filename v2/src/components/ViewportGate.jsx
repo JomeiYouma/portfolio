@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useI18n } from '../hooks/useI18n'
 
 // Two supported viewport ranges; anything in between is unsupported.
 // Mobile range stacks vertically; desktop range uses the horizontal-scroll layout.
@@ -12,6 +13,11 @@ const DESKTOP_MIN_W = 1024
 const DESKTOP_MIN_H = 640
 const DESKTOP_MIN_AR = 1.10
 const DESKTOP_MAX_AR = 3.60
+
+// The theme offered instead: it lays out at any size
+const FLEXIBLE_THEME_ID = 'riso'
+
+const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key])
 
 const getMode = (w, h) => {
   if (!w || !h) return null
@@ -27,7 +33,12 @@ const getMode = (w, h) => {
   return null
 }
 
-const ViewportGate = ({ children }) => {
+/**
+ * Shows `children` only in the window sizes the neon layout supports. Outside
+ * them, explains why and offers a theme that fits (`onPickTheme`).
+ */
+const ViewportGate = ({ themeId, onPickTheme, children }) => {
+  const { t } = useI18n()
   const [w, setW] = useState(() => (typeof window !== 'undefined' ? window.innerWidth : 0))
   const [h, setH] = useState(() => (typeof window !== 'undefined' ? window.innerHeight : 0))
 
@@ -50,43 +61,27 @@ const ViewportGate = ({ children }) => {
   const mode = getMode(w, h)
   if (mode) return children
 
-  // Point the user toward the closer of the two supported ranges.
-  const targetW = w > MOBILE_MAX_W ? DESKTOP_MIN_W : MOBILE_MIN_W
-  const targetH = w > MOBILE_MAX_W ? DESKTOP_MIN_H : MOBILE_MIN_H
+  const names = { theme: t(`themes.${themeId}`), other: t(`themes.${FLEXIBLE_THEME_ID}`) }
 
   return (
-    <div className="viewport-gate" role="alert" aria-live="polite">
+    <main className="viewport-gate" id="main-content" tabIndex={-1}>
       <div className="viewport-gate-card">
-        <p className="viewport-gate-eyebrow">// system_check</p>
-        <h1 className="viewport-gate-title">Viewport non supporté</h1>
-        <p className="viewport-gate-lead">
-          Cette expérience est calibrée pour deux plages d'écran précises.
-          Agrandis la fenêtre, tourne ton appareil ou ouvre le site sur un
-          ordinateur.
-        </p>
-        <p className="viewport-gate-lead-en">
-          Resize the window to one of the supported ranges to view this experience.
-        </p>
+        <h1 className="viewport-gate-title">{t('viewportGate.title')}</h1>
+        <p className="viewport-gate-lead">{fill(t('viewportGate.lead'), names)}</p>
+        <button type="button" className="btn primary viewport-gate-open" onClick={() => onPickTheme(FLEXIBLE_THEME_ID)}>
+          {fill(t('viewportGate.open'), names)}
+        </button>
 
-        <ul className="viewport-gate-ranges">
-          <li>Desktop : largeur ≥ {DESKTOP_MIN_W} px, hauteur ≥ {DESKTOP_MIN_H} px (ratio {DESKTOP_MIN_AR.toFixed(2)} – {DESKTOP_MAX_AR.toFixed(2)})</li>
-          <li>Mobile : {MOBILE_MIN_W} – {MOBILE_MAX_W} px de large, hauteur ≥ {MOBILE_MIN_H} px (portrait)</li>
-        </ul>
-
-        <div className="viewport-gate-grid">
-          <div className={`viewport-gate-cell${w >= targetW ? ' ok' : ''}`}>
-            <span className="viewport-gate-label">Width</span>
-            <span className="viewport-gate-value">{w}</span>
-            <span className="viewport-gate-target">/ {targetW} px</span>
-          </div>
-          <div className={`viewport-gate-cell${h >= targetH ? ' ok' : ''}`}>
-            <span className="viewport-gate-label">Height</span>
-            <span className="viewport-gate-value">{h}</span>
-            <span className="viewport-gate-target">/ {targetH} px</span>
-          </div>
+        <div className="viewport-gate-ranges">
+          <p>{fill(t('viewportGate.stay'), names)}</p>
+          <ul>
+            <li>{fill(t('viewportGate.desktop'), { w: DESKTOP_MIN_W, h: DESKTOP_MIN_H })}</li>
+            <li>{fill(t('viewportGate.mobile'), { min: MOBILE_MIN_W, max: MOBILE_MAX_W, h: MOBILE_MIN_H })}</li>
+          </ul>
+          <p className="viewport-gate-current">{fill(t('viewportGate.current'), { w, h })}</p>
         </div>
       </div>
-    </div>
+    </main>
   )
 }
 

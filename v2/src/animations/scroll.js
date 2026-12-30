@@ -17,6 +17,9 @@ const goToIndex = (index, duration = DURATION) => {
   const clamped = Math.max(0, Math.min(index, sectionEls.length - 1))
   if (clamped === currentIndex && duration !== 0) return
 
+  // A page is always entered from its top, wherever it was left
+  if (clamped !== currentIndex) sectionEls[clamped]?.querySelector('.section-inner')?.scrollTo(0, 0)
+
   isAnimating  = true
   currentIndex = clamped
 
@@ -41,6 +44,22 @@ const goToIndex = (index, duration = DURATION) => {
   window.dispatchEvent(new CustomEvent('sectionChange', { detail: { index: clamped } }))
 }
 
+// ─── Pages taller than the window ────────────────────────────────────────────
+// On a short screen a section can overflow; its scrollbar is hidden and the
+// wheel and arrows drive the strip, so they have to scroll it explicitly.
+const PAGE_END_PAUSE_MS = 180
+let lastPageScroll = -Infinity
+
+/** Scrolls the current section by `delta` px; false if there is nothing left that way */
+const scrollPage = (delta, behavior = 'instant') => {
+  const page = sectionEls[currentIndex]?.querySelector('.section-inner')
+  if (!page) return false
+  const room = delta > 0 ? page.scrollHeight - page.clientHeight - page.scrollTop : page.scrollTop
+  if (room <= 1) return false
+  page.scrollBy({ top: delta, behavior })
+  return true
+}
+
 // ─── Wheel / Trackpad ────────────────────────────────────────────────────────
 // Strategy: fire on the FIRST wheel event that crosses the threshold.
 // Then lock (isAnimating) until the snap animation completes.
@@ -48,13 +67,22 @@ const goToIndex = (index, duration = DURATION) => {
 
 const WHEEL_THRESHOLD = 30   // px — enough to distinguish intent from noise
 
+// A dialog scrolls and takes the arrow keys itself; the strip behind stays put
+const dialogOpen = () => document.body.classList.contains('is-modal-open')
+
 const onWheel = (e) => {
+  if (dialogOpen()) return
   e.preventDefault()
 
   // Already animating → swallow all events until done
   if (isAnimating) return
 
   const delta = e.deltaY + e.deltaX   // trackpad can send horizontal too
+
+  // A page taller than the window scrolls first. The strip only moves on a new
+  // gesture, not on the inertia of the one that reached the end of the page.
+  if (scrollPage(delta)) { lastPageScroll = e.timeStamp; return }
+  if (e.timeStamp - lastPageScroll < PAGE_END_PAUSE_MS) { lastPageScroll = e.timeStamp; return }
 
   if (Math.abs(delta) >= WHEEL_THRESHOLD) {
     goToIndex(currentIndex + (delta > 0 ? 1 : -1))
@@ -71,6 +99,7 @@ const onTouchStart = (e) => {
 }
 
 const onTouchEnd = (e) => {
+  if (dialogOpen()) return
   const dx = touchStartX - e.changedTouches[0].clientX
   const dy = touchStartY - e.changedTouches[0].clientY
   if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 30) {
@@ -80,7 +109,10 @@ const onTouchEnd = (e) => {
 
 // ─── Keyboard ─────────────────────────────────────────────────────────────────
 const onKeyDown = (e) => {
+  if (dialogOpen()) return
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return
+  const step = { ArrowDown: 90, ArrowUp: -90, PageDown: 400, PageUp: -400 }[e.key]
+  if (step && !isAnimating && scrollPage(step, 'smooth')) { e.preventDefault(); return }
   if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) { e.preventDefault(); goToIndex(currentIndex + 1) }
   else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); goToIndex(currentIndex - 1) }
   else if (e.key === 'Home') { e.preventDefault(); goToIndex(0) }

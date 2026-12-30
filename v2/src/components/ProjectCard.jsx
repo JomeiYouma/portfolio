@@ -6,7 +6,7 @@ const ProjectCard = ({ project, lang = 'en' }) => {
   const description =
     project.description?.[lang] || project.description || 'No description'
   const tech = project.tech || ''
-  const context = project.context || ''
+  const context = project.context?.[lang] || project.context?.en || ''
   const image = project.image || null
   const link = project.link || project.links?.demo || null
 

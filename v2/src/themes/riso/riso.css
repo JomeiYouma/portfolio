@@ -158,6 +158,13 @@ html[data-theme="riso"] ::selection {
   white-space: nowrap;
 }
 
+/* Too narrow for the longest one: better broken at its hyphen than cut */
+@media (max-width: 359px) {
+  .rz-nowrap {
+    white-space: normal;
+  }
+}
+
 /* Figures: the wide, black end of the family, like the wordmark */
 .rz-num {
   font-stretch: 150%;

@@ -24,7 +24,6 @@ const Picker = ({ themes, onPick, t }) => (
               <Round look={look} />
               <span className="bar-card__index">{String(k + 1).padStart(2, '0')}</span>
               <span className="bar-card__name">{t(`themes.${theme.id}`)}</span>
-              <span className="bar-card__tag">{t(`intro.taglines.${theme.id}`)}</span>
             </button>
           </li>
         )

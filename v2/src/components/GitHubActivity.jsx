@@ -5,7 +5,7 @@ import './GitHubActivity.css'
 
 const GitHubActivity = () => {
   const { repos, loading, error, contributions, contributionsError, graphScale, setGraphScale } = useGitHub()
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
 
   return (
     <div className="github-activity">
@@ -42,14 +42,14 @@ const GitHubActivity = () => {
           />
         )}
         {!contributions && !contributionsError && <p className="loading">{t('contact.loading')}</p>}
-        {contributionsError && <p className="error">failed_to_load_github_data</p>}
+        {contributionsError && <p className="error">{t('contact.loadError')}</p>}
       </div>
 
       <div className="github-latest-activity">
         <h4>{t('contact.latestActivity')}</h4>
         <div className="repos-list">
           {loading && <p className="loading">{t('contact.loading')}</p>}
-          {error && <p className="error">failed_to_load_github_data</p>}
+          {error && <p className="error">{t('contact.loadError')}</p>}
           {!loading && !error && repos.map((repo) => (
             <a
               key={repo.id}
@@ -64,9 +64,9 @@ const GitHubActivity = () => {
                   <span className="repo-stars">★ {repo.stargazers_count}</span>
                 )}
               </div>
-              <p className="repo-desc">{repo.description || 'no description available'}</p>
+              <p className="repo-desc">{repo.description || t('contact.noDescription')}</p>
               <div className="repo-stats">
-                <span>updated_at: {new Date(repo.updated_at).toLocaleDateString()}</span>
+                <span>{t('contact.updatedAt')}: {new Date(repo.updated_at).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB')}</span>
               </div>
             </a>
           ))}

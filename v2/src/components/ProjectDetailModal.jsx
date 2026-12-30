@@ -1,42 +1,34 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
+import { useDialog } from '../hooks/useDialog'
 import { workImage } from '../utils/workImage'
 import './ProjectDetailModal.css'
 
 /**
  * Accessible project detail dialog.
  * - role="dialog" + aria-modal + aria-labelledby for assistive tech
- * - Initial focus moves to the close button; restored to the trigger on close
+ * - Focus, Escape and the inert page behind: see hooks/useDialog.js
  * - Body scroll is locked while the dialog is open
  */
 const ProjectDetailModal = ({ open, onClose, project, lang, t }) => {
   const closeRef = useRef(null)
-  const previousActiveRef = useRef(null)
 
+  // Lock body scroll while the dialog is open
   useEffect(() => {
-    if (open) {
-      previousActiveRef.current = document.activeElement
-      // Lock body scroll while the dialog is open
-      const prevOverflow = document.body.style.overflow
-      document.body.style.overflow = 'hidden'
-      // Signal to TargetCursor (z-index 9999) that it must paint above the modal overlay (also 9999).
-      document.body.classList.add('is-modal-open')
-      // Move focus to the close button on next paint
-      requestAnimationFrame(() => closeRef.current?.focus())
-      return () => {
-        document.body.style.overflow = prevOverflow
-        document.body.classList.remove('is-modal-open')
-        previousActiveRef.current?.focus?.()
-      }
-    }
+    if (!open) return undefined
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = prevOverflow }
   }, [open])
+  useDialog(open, onClose, closeRef)
 
   if (!project) return null
 
   const title = project.title?.[lang] || project.title?.en || ''
   const type = project.type?.[lang] || project.type?.en || ''
   const description = project.description?.[lang] || project.description?.en || ''
+  const context = project.context?.[lang] || project.context?.en || ''
   const role = project.role?.[lang] || project.role?.en || ''
   const highlights = project.highlights?.[lang] || project.highlights?.en || []
 
@@ -120,10 +112,10 @@ const ProjectDetailModal = ({ open, onClose, project, lang, t }) => {
                     <dd>{project.tech}</dd>
                   </div>
                 )}
-                {project.context && (
+                {context && (
                   <div className="pdm-meta-row">
                     <dt>{t('projects.context')}</dt>
-                    <dd>{project.context}</dd>
+                    <dd>{context}</dd>
                   </div>
                 )}
               </dl>

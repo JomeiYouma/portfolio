@@ -170,10 +170,6 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.bar-card__tag {
-  font-size: 12px;
-  color: var(--bar-muted);
-}
 .bar-card__icon {
   align-self: center;
   display: flex;
@@ -625,9 +621,6 @@
   .bar-card__name {
     font-size: 12px;
   }
-  .bar-card__tag {
-    font-size: 11px;
-  }
   .bar-count {
     right: 16px;
     bottom: 52px;
@@ -639,14 +632,52 @@
     right: 16px;
     bottom: 16px;
   }
+  /* Above the chamber count, on as many lines as it takes */
   .bar-prompt {
-    left: 50%;
-    bottom: 8vh;
+    left: 16px;
+    right: 16px;
+    bottom: 104px;
+    translate: none;
+    text-align: center;
+    letter-spacing: 0.2em;
+    line-height: 1.6;
+    white-space: normal;
+  }
+  .bar-chosen {
+    left: 16px;
+    right: 16px;
+    translate: none;
   }
   .bar-identity span {
     display: none;
   }
   .bar-mute {
     display: none;
+  }
+}
+
+/* Cards above their rounds (see Hud.jsx): short ones, tied by a thread */
+@media (orientation: portrait) {
+  .bar-card__box {
+    min-width: 0;
+  }
+  .bar-card.is-in::after {
+    content: '';
+    position: absolute;
+    left: var(--bar-lead-x, 50%);
+    top: 100%;
+    width: 1px;
+    height: var(--bar-lead-h, 0);
+    background: var(--bar-accent);
+    opacity: 0.7;
+  }
+}
+@media (orientation: portrait) and (max-width: 760px) {
+  .bar-card__index {
+    display: none;
+  }
+  .bar-card__box {
+    grid-template-columns: 1fr auto;
+    column-gap: 8px;
   }
 }

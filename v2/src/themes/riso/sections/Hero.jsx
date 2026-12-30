@@ -49,7 +49,7 @@ const Hero = ({ inks, onOpenQuote }) => {
             <dd><a href="mailto:raphael.madore.pro@mailo.com">raphael.madore.pro@mailo.com</a></dd>
           </div>
           <div>
-            <dt>Location</dt>
+            <dt>{t('hero.locationLabel')}</dt>
             <dd>{t('hero.location')}</dd>
           </div>
         </dl>

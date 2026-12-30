@@ -243,7 +243,7 @@ const About = () => {
             </Reveal.Item>
 
             <Reveal.Item as="div" className="skills-loop-group">
-              <h4>Tooling :</h4>
+              <h4>{t('about.tools')}</h4>
               <IconStrip items={TOOL_ITEMS} />
             </Reveal.Item>
           </Reveal>

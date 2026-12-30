@@ -1210,6 +1210,19 @@ html[data-theme="galerie"] .pdm-close:focus-visible {
     padding-inline: calc(var(--ga-gutter) - 9px);
     overflow-x: auto;
     scrollbar-width: none;
+    --ga-fade-l: 0px;
+    --ga-fade-r: 0px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--ga-fade-l), #000 calc(100% - var(--ga-fade-r)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--ga-fade-l), #000 calc(100% - var(--ga-fade-r)), transparent);
+  }
+
+  /* Set by RoomNav while there is more to scroll on that side */
+  .ga-nav.has-before {
+    --ga-fade-l: 44px;
+  }
+
+  .ga-nav.has-after {
+    --ga-fade-r: 44px;
   }
 
   .ga-nav::-webkit-scrollbar {

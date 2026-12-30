@@ -4,37 +4,37 @@
     "items": [
       {
         "name": "HTML",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+        "icon": "/assets/icons/html5.svg"
       },
       {
         "name": "CSS",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+        "icon": "/assets/icons/css3.svg",
         "easter": "css"
       },
       {
         "name": "JS",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+        "icon": "/assets/icons/javascript.svg",
         "easter": "js"
       },
       {
         "name": "PHP",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg"
+        "icon": "/assets/icons/php.svg"
       },
       {
         "name": "Lua",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/lua/lua-original.svg"
+        "icon": "/assets/icons/lua.svg"
       },
       {
         "name": "Python",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+        "icon": "/assets/icons/python.svg"
       },
       {
         "name": "PostgreSQL",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
+        "icon": "/assets/icons/postgresql.svg"
       },
       {
         "name": "MySQL",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
+        "icon": "/assets/icons/mysql.svg"
       }
     ]
   },
@@ -43,38 +43,38 @@
     "items": [
       {
         "name": "React JS",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+        "icon": "/assets/icons/react.svg"
       },
       {
         "name": "Laravel",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg"
+        "icon": "/assets/icons/laravel.svg"
       },
       {
         "name": "Bootstrap",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg",
+        "icon": "/assets/icons/bootstrap.svg",
         "easter": "bootstrap"
       },
       {
         "name": "Next JS",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg"
+        "icon": "/assets/icons/nextjs.svg"
       },
       {
         "name": "Tailwind CSS",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+        "icon": "/assets/icons/tailwindcss.svg",
         "easter": "tailwind"
       },
       {
         "name": "Three JS",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/threejs/threejs-original.svg",
+        "icon": "/assets/icons/threejs.svg",
         "easter": "three"
       },
       {
         "name": "Symfony",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/symfony/symfony-original.svg"
+        "icon": "/assets/icons/symfony.svg"
       },
       {
         "name": "Prisma",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg"
+        "icon": "/assets/icons/prisma.svg"
       }
     ]
   },
@@ -83,27 +83,27 @@
     "items": [
       {
         "name": "Git",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
+        "icon": "/assets/icons/git.svg"
       },
       {
         "name": "Figma",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"
+        "icon": "/assets/icons/figma.svg"
       },
       {
         "name": "Vercel",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg"
+        "icon": "/assets/icons/vercel.svg"
       },
       {
         "name": "Vite",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg"
+        "icon": "/assets/icons/vite.svg"
       },
       {
         "name": "Notion",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/notion/notion-original.svg"
+        "icon": "/assets/icons/notion.svg"
       },
       {
         "name": "Airtable",
-        "icon": "https://cdn.simpleicons.org/airtable/FCB400"
+        "icon": "/assets/icons/airtable.svg"
       },
       {
         "name": "Photoshop",

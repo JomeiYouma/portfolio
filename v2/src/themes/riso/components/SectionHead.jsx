@@ -1,3 +1,5 @@
+import { Fragment } from 'react'
+
 // French sets a space before ? ! : ; — keep it from stranding the mark at the
 // start of a line, and keep hyphenated words in one piece, since these titles
 // are set large enough to wrap.
@@ -6,9 +8,11 @@ const typeset = (title) =>
     .replace(/ ([?!:;])/g, '\u00a0$1')
     .split(' ')
     .map((word, i) => (
-      <span key={i} className={word.includes('-') ? 'rz-nowrap' : undefined}>
-        {i > 0 ? ' ' : ''}{word}
-      </span>
+      // The space stays outside the unbreakable span, or the line could not break before it
+      <Fragment key={i}>
+        {i > 0 && ' '}
+        <span className={word.includes('-') ? 'rz-nowrap' : undefined}>{word}</span>
+      </Fragment>
     ))
 
 /**

@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback, useRef, useEffect } from 'react'
+import { useState, useMemo, useCallback, useRef } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import CircularGallery from '../components/CircularGallery'
 import GlowCard from '../components/GlowCard'
@@ -35,14 +35,6 @@ const Projects = ({ projects }) => {
     setSelectedIndex(index)
   }, [])
 
-  // Close modal on Escape (in addition to the close button)
-  useEffect(() => {
-    if (!detailOpen) return
-    const onKey = (e) => { if (e.key === 'Escape') setDetailOpen(false) }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [detailOpen])
-
   return (
     <section
       id="projects"
@@ -68,7 +60,7 @@ const Projects = ({ projects }) => {
                 bend={2}
                 textColor="#24FBC5"
                 borderRadius={0.02}
-                font="bold 18px Tektur"
+                font="bold 18px 'Tektur Variable'"
                 scrollSpeed={1.5}
                 scrollEase={0.08}
                 onSelect={handleSelect}
@@ -111,7 +103,7 @@ const Projects = ({ projects }) => {
                   </div>
                   <div className="project-context">
                     <span className="meta-label">{t('projects.context')}</span>
-                    <span className="meta-value">{selectedProject.context}</span>
+                    <span className="meta-value">{selectedProject.context[lang] || selectedProject.context.en}</span>
                   </div>
                 </div>
 

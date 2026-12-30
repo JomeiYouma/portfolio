@@ -22,10 +22,9 @@ import { IS_LOW_PERF } from '../../utils/perf'
 
 const SECTION_IDS = sections.map((s) => s.id)
 
-/**
- * Default theme: dark, neon green, seven pages snapped on a horizontal strip.
- */
-const NeonTheme = ({ lang, contrastActive, onOpenQuote, controlsProps }) => {
+// Mounted by the gate, so its effects run again when the window becomes large
+// enough: they need the sections to be in the page
+const NeonPage = ({ lang, contrastActive, onOpenQuote, onOpenLegal, controlsProps }) => {
   const { t } = useI18n()
   const { activeId } = useScrollSpy(SECTION_IDS)
 
@@ -48,7 +47,6 @@ const NeonTheme = ({ lang, contrastActive, onOpenQuote, controlsProps }) => {
   }))
 
   return (
-    <ViewportGate>
     <div className="app">
       <SkipLink targetId="main-content" label={t('accessibility.skipToContent')} />
       <TargetCursor
@@ -66,11 +64,19 @@ const NeonTheme = ({ lang, contrastActive, onOpenQuote, controlsProps }) => {
         <Games />
         <Testimonials />
         <Services onOpenQuote={onOpenQuote} />
-        <Contact />
+        <Contact onOpenLegal={onOpenLegal} />
       </main>
     </div>
-    </ViewportGate>
   )
 }
+
+/**
+ * Default theme: dark, neon green, seven pages snapped on a horizontal strip.
+ */
+const NeonTheme = ({ onPickTheme, ...pageProps }) => (
+  <ViewportGate themeId="neon" onPickTheme={onPickTheme}>
+    <NeonPage {...pageProps} />
+  </ViewportGate>
+)
 
 export default NeonTheme
