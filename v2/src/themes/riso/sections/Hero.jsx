@@ -2,6 +2,7 @@ import { Dithering } from '@paper-design/shaders-react'
 import { useReducedMotion } from 'motion/react'
 import InkShader from '../components/InkShader'
 import { useI18n } from '../../../hooks/useI18n'
+import NewTabHint from '../../../components/NewTabHint'
 
 const Hero = ({ inks, onOpenQuote }) => {
   const { t } = useI18n()
@@ -54,8 +55,8 @@ const Hero = ({ inks, onOpenQuote }) => {
           </div>
         </dl>
         <p className="rz-ticket-links">
-          <a href="https://www.linkedin.com/in/raphael-madore/" target="_blank" rel="noopener noreferrer" aria-label={`LinkedIn — ${t('accessibility.opensNewTab')}`}>LinkedIn</a>
-          <a href="https://github.com/JomeiYouma" target="_blank" rel="noopener noreferrer" aria-label={`GitHub — ${t('accessibility.opensNewTab')}`}>GitHub</a>
+          <a href="https://www.linkedin.com/in/raphael-madore/" target="_blank" rel="noopener noreferrer">LinkedIn<NewTabHint /></a>
+          <a href="https://github.com/JomeiYouma" target="_blank" rel="noopener noreferrer">GitHub<NewTabHint /></a>
         </p>
       </aside>
     </section>

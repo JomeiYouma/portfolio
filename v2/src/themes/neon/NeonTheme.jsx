@@ -17,7 +17,8 @@ import sections from '../../data/sections.json'
 import { projects } from '../../data/projects'
 import { useScrollSpy } from '../../hooks/useScrollSpy'
 import { useI18n } from '../../hooks/useI18n'
-import { initScrollEffects } from '../../animations/scroll'
+import { initScrollEffects, jumpToSection } from '../../animations/scroll'
+import { getDeepLink } from '../../utils/deepLink'
 import { IS_LOW_PERF } from '../../utils/perf'
 
 const SECTION_IDS = sections.map((s) => s.id)
@@ -30,7 +31,11 @@ const NeonPage = ({ lang, contrastActive, onOpenQuote, onOpenLegal, controlsProp
 
   useEffect(() => {
     let cleanup = null
-    const timer = setTimeout(() => { cleanup = initScrollEffects() }, 100)
+    const timer = setTimeout(() => {
+      cleanup = initScrollEffects()
+      const index = getDeepLink()
+      if (index) jumpToSection(SECTION_IDS[index])
+    }, 100)
     return () => { clearTimeout(timer); if (cleanup) cleanup() }
   }, [])
 

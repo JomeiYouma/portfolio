@@ -1079,7 +1079,7 @@
         },
         "description": {
             "en": "A real-time 3D web experience built with Three.js. This project focus on giving the user the best and simplest possible experience in terms of speed and graphics. Furthermore, it incorporates a real-time database architecture (Firebase) to seamlessly synchronize user data and maintain an active online environment.",
-            "fr": "Une expérience web 3D en temps réel développée avec Three.js. Ce projet se concentre sur la manière la plus simple et efficace et transmettre une impression de vitesse. De plus, il intègre une architecture de base de données (Firebase) pour synchroniser les données des utilisateurs et maintenir un environnement en ligne persistant."
+            "fr": "Une expérience web 3D en temps réel développée avec Three.js. Ce projet se concentre sur la manière la plus simple et efficace de transmettre une impression de vitesse. De plus, il intègre une architecture de base de données (Firebase) pour synchroniser les données des utilisateurs et maintenir un environnement en ligne persistant."
         },
         "tech": "THREE.JS - JAVASCRIPT - FIREBASE",
         "context": {

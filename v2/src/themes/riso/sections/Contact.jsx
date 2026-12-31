@@ -2,12 +2,12 @@ import SectionHead from '../components/SectionHead'
 import GithubPanel from '../components/GithubPanel'
 import FooterLine from '../../../components/FooterLine'
 import { useI18n } from '../../../hooks/useI18n'
+import NewTabHint from '../../../components/NewTabHint'
 
 const EMAIL = 'raphael.madore.pro@mailo.com'
 
 const Contact = ({ number, lang, onOpenLegal }) => {
   const { t } = useI18n()
-  const newTab = t('accessibility.opensNewTab')
 
   const cards = [
     { href: `mailto:${EMAIL}`, label: t('contact.email'), value: EMAIL, external: false },
@@ -27,13 +27,12 @@ const Contact = ({ number, lang, onOpenLegal }) => {
               <a
                 className="rz-contact-card rz-card"
                 href={card.href}
-                {...(card.external
-                  ? { target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${card.label}: ${card.value} — ${newTab}` }
-                  : { 'aria-label': `${card.label}: ${card.value}` })}
+                {...(card.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               >
                 <span className="rz-eyebrow">{card.label}</span>
                 <span className="rz-contact-value">{card.value}</span>
                 <span className="rz-contact-arrow" aria-hidden="true">{card.external ? '↗' : '→'}</span>
+                {card.external && <NewTabHint />}
               </a>
             </li>
           ))}

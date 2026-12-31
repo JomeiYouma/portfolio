@@ -2,6 +2,7 @@ import SectionHead from '../components/SectionHead'
 import games from '../../../data/games.json'
 import { useI18n } from '../../../hooks/useI18n'
 import { asset } from '../../../utils/asset'
+import NewTabHint from '../../../components/NewTabHint'
 
 const Games = ({ number, lang }) => {
   const { t } = useI18n()
@@ -20,7 +21,6 @@ const Games = ({ number, lang }) => {
                 href={game.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${t('games.play')} : ${title} (${t('accessibility.opensNewTab')})`}
               >
                 <span className="rz-shot">
                   <img src={asset(`assets/images/${game.image}`)} alt="" loading="lazy" decoding="async" />
@@ -30,7 +30,7 @@ const Games = ({ number, lang }) => {
                   <span className="rz-game-desc">{game.description[lang] || game.description.en}</span>
                   <span className="rz-game-foot">
                     <span className="rz-eyebrow">{game.tech}</span>
-                    <span className="rz-game-play">{t('games.play')} <span aria-hidden="true">→</span></span>
+                    <span className="rz-game-play">{t('games.play')} <span aria-hidden="true">→</span><NewTabHint /></span>
                   </span>
                 </span>
               </a>

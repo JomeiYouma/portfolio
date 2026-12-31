@@ -10,6 +10,7 @@ import projects from '../../data/projects.json'
 import { useI18n } from '../../hooks/useI18n'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { asset } from '../../utils/asset'
+import { getDeepLink } from '../../utils/deepLink'
 import { IS_LOW_PERF } from '../../utils/perf'
 import {
   AboutCartouche, ContactCartouche, GamesCartouche, HeroCartouche, ProjectsCartouche, ServicesCartouche, TestimonialsCartouche,
@@ -123,6 +124,8 @@ const OrigamiTheme = ({ lang, contrastActive, onOpenQuote, onOpenLegal, controls
   useEffect(() => {
     // Another theme may leave the document scrolled
     window.scrollTo(0, 0)
+    const index = getDeepLink()
+    if (index) document.getElementById(STATIONS[index].id)?.scrollIntoView({ behavior: 'instant' })
   }, [])
 
   useEffect(() => {

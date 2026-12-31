@@ -11,6 +11,7 @@ import sections from '../../data/sections.json'
 import { projects } from '../../data/projects'
 import games from '../../data/games.json'
 import { useI18n } from '../../hooks/useI18n'
+import { getDeepLink } from '../../utils/deepLink'
 import { IS_LOW_PERF } from '../../utils/perf'
 import FloorPlan from './FloorPlan'
 import { useMediaQuery, useViewportWidth } from '../../hooks/useMediaQuery'
@@ -93,8 +94,8 @@ const GalerieTheme = ({ lang, onOpenQuote, onOpenLegal, controlsProps }) => {
   const [prefers3d, setPrefers3d] = useState(!IS_LOW_PERF)
   const immersive = can3d && prefers3d
 
-  const [room, setRoom] = useState(0)
-  const [entered, setEntered] = useState(false)
+  const [room, setRoom] = useState(getDeepLink)
+  const [entered, setEntered] = useState(room !== 0)
   // Plan view: the room currently crossing the middle of the window
   const [planRoom, setPlanRoom] = useState(0)
   const [openProject, setOpenProject] = useState(null)
@@ -118,6 +119,9 @@ const GalerieTheme = ({ lang, onOpenQuote, onOpenLegal, controlsProps }) => {
   useEffect(() => {
     // Another theme may leave the document scrolled
     window.scrollTo(0, 0)
+    // Opened on a section: the 3D view starts in its room, the plan scrolls to it
+    const index = getDeepLink()
+    if (index) document.getElementById(sections[index].id)?.scrollIntoView({ behavior: 'instant' })
   }, [])
 
   const pickProject = useCallback((index) => {

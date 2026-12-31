@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { Fragment, useEffect, useRef } from 'react'
 import { motion } from 'motion/react'
 import { useI18n } from '../hooks/useI18n'
 import skills from '../data/skills.json'
@@ -225,7 +225,18 @@ const About = () => {
         <Reveal as="div" stagger className="section-heading" ref={headingRef}>
           <Reveal.Item as="p" className="eyebrow" ref={eyebrowRef}>{t('about.eyebrow')}</Reveal.Item>
           <Reveal.Item as="h2" className="about-title">{t('about.title')}</Reveal.Item>
-          <Reveal.Item as="h3" className="about-name">{t('about.subtitle')}</Reveal.Item>
+          <Reveal.Item as="h3" className="about-name">
+            <span className="sr-only">{t('about.subtitle')}</span>
+            {/* The accented letters of Punc are blank: the ë is an e under the font's own diaeresis */}
+            <span aria-hidden="true">
+              {t('about.subtitle').split('ë').map((part, i) => (
+                <Fragment key={i}>
+                  {i > 0 && <span className="about-name-trema">e</span>}
+                  {part}
+                </Fragment>
+              ))}
+            </span>
+          </Reveal.Item>
         </Reveal>
 
         <div className="about-body">

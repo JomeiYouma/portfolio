@@ -1703,8 +1703,14 @@ html[data-theme="riso"] .modal-content::after {
 }
 
 @media (max-width: 600px) {
+  /* Out of sight, still the name of the link */
   .rz-mast-brand span:last-child {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .rz-project-grid,

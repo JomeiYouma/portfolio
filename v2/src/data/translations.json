@@ -24,7 +24,7 @@
     "about": {
       "eyebrow": "About Me",
       "title": "Me, Myself and I",
-      "subtitle": "Raphael",
+      "subtitle": "Raphaël",
       "bio": "Currently studying multimedia and web development, I build my journey through hands-on projects at university and on my own. I enjoy learning new technologies, experimenting, and turning ideas into concrete and functional experiences.",
       "languages": "Mastered Languages",
       "languagesList": "HTML – CSS – JS – PHP – Lua – Python",
@@ -150,11 +150,11 @@
       "footerYear": "// 2026"
     },
     "accessibility": {
-      "contrast": "Toggle high contrast",
+      "controls": "Display and language",
       "contrastEnable": "Enable high contrast mode",
       "contrastDisable": "Disable high contrast mode",
       "language": "Switch language",
-      "switchToFrench": "Switch to French",
+      "switchToFrench": "Passer en français",
       "switchToEnglish": "Switch to English",
       "skipToContent": "Skip to main content",
       "opensNewTab": "opens in a new tab",
@@ -466,7 +466,7 @@
     "about": {
       "eyebrow": "À Propos",
       "title": "Me, Myself and I",
-      "subtitle": "Raphael",
+      "subtitle": "Raphaël",
       "bio": "Actuellement en formation multimédia et développement web, je construis mon parcours à travers des projets pratiques à l'université et en autonomie. J'aime apprendre de nouvelles technologies, expérimenter et transformer des idées en expériences concrètes et fonctionnelles.",
       "languages": "Langages Maîtrisés",
       "languagesList": "HTML – CSS – JS – PHP – Lua – Python",
@@ -592,7 +592,7 @@
       "footerYear": "// 2026"
     },
     "accessibility": {
-      "contrast": "Activer fort contraste",
+      "controls": "Affichage et langue",
       "contrastEnable": "Activer le mode contraste élevé",
       "contrastDisable": "Désactiver le mode contraste élevé",
       "language": "Changer de langue",

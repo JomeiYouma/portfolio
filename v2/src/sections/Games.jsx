@@ -5,6 +5,7 @@ import Waves from '../components/Waves'
 import Reveal from '../components/Reveal'
 import games from '../data/games.json'
 import { workImage } from '../utils/workImage'
+import NewTabHint from '../components/NewTabHint'
 
 const PlayIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -169,12 +170,11 @@ const Games = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="game-card cursor-target"
-                      aria-label={`${t('games.play')} — ${title} (${t('accessibility.opensNewTab')})`}
                     >
                       <div className="game-card-media">
                         <img
                           src={workImage(game, 'square')}
-                          alt={lang === 'fr' ? `Aperçu du jeu ${title}` : `${title} game screenshot`}
+                          alt=""
                           loading="lazy"
                           className="game-card-img"
                         />
@@ -192,6 +192,7 @@ const Games = () => {
                         <span className="game-card-tech">{game.tech}</span>
                       </div>
                       <span className="sr-only">{description}</span>
+                      <NewTabHint />
                     </a>
                   </li>
                 )

@@ -6,13 +6,15 @@ import FaviconBlocks from './FaviconBlocks'
 import { asset } from '../utils/asset'
 
 const Nav = ({ sections, activeId }) => {
-  const { t, lang } = useI18n()
+  const { t } = useI18n()
   const [menuOpen, setMenuOpen] = useState(false)
 
   // Close the mobile menu whenever the active section changes (e.g. after a tap)
-  useEffect(() => {
+  const [lastActive, setLastActive] = useState(activeId)
+  if (lastActive !== activeId) {
+    setLastActive(activeId)
     setMenuOpen(false)
-  }, [activeId])
+  }
 
   // Close on Escape and lock body scroll while open
   useEffect(() => {
@@ -26,8 +28,6 @@ const Nav = ({ sections, activeId }) => {
       document.body.style.overflow = prevOverflow
     }
   }, [menuOpen])
-
-  const menuLabel = lang === 'fr' ? 'Menu' : 'Menu'
 
   return (
     <nav className={`nav ${menuOpen ? 'is-open' : ''}`} aria-label={t('accessibility.mainNav')}>
@@ -48,7 +48,7 @@ const Nav = ({ sections, activeId }) => {
         className="nav-burger"
         aria-expanded={menuOpen}
         aria-controls="primary-nav-list"
-        aria-label={menuLabel}
+        aria-label="Menu"
         onClick={() => setMenuOpen((v) => !v)}
       >
         <span className="nav-burger-bar" aria-hidden="true" />
