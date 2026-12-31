@@ -2,8 +2,10 @@
   position: relative;
   width: 100vw;
   height: 100vh;
-  /* No overflow:hidden here — let wheel events reach window */
+  /* clip and not hidden: a hidden box still scrolls when focus moves to
+     something outside it, which shifted the whole strip */
   overflow: hidden;
+  overflow: clip;
 }
 
 /* Horizontal strip — driven purely by gsap.to(main, { x }).

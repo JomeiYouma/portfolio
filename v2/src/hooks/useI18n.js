@@ -18,12 +18,7 @@ export const useI18n = () => {
   const [lang, setLang] = useState(currentLang)
 
   useEffect(() => {
-    const resolved = resolveInitialLang()
-    if (resolved !== currentLang) {
-      currentLang = resolved
-      setLang(resolved)
-    }
-    document.documentElement.lang = resolved
+    document.documentElement.lang = currentLang
   }, [])
 
   const t = (path) => {

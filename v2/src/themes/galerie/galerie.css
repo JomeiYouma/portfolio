@@ -1267,6 +1267,13 @@ html[data-theme="galerie"] .pdm-close:focus-visible {
   }
 }
 
+/* The name and the three controls share one row down to 320px */
+@media (max-width: 359px) {
+  .ga-brand {
+    font-size: 1.1rem;
+  }
+}
+
 /* ─── Reduced motion ─────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .ga-cartel,

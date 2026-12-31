@@ -156,7 +156,7 @@
   text-transform: uppercase;
   letter-spacing: 0.18em;
   margin-bottom: 5px;
-  opacity: 0.6;
+  opacity: 0.85;
 }
 
 .hero-card-grid p:not(.hero-card-label) {
@@ -211,11 +211,25 @@
   font-family: var(--font-main), var(--font-display), sans-serif;
   font-size: clamp(2.8rem, 5.5vw, 4.5rem);
   color: var(--accent);
-  margin: 6px 0 0 0;
+  margin: 16px 0 0 0; /* room for the diaeresis */
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: 0.04em;
   text-shadow: 0 0 40px rgba(0, 255, 179, 0.2);
+}
+
+.about-name-trema {
+  position: relative;
+}
+
+.about-name-trema::before {
+  content: "¨";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.27em;
+  text-align: center;
+  letter-spacing: 0;
 }
 
 .about-content {
@@ -1401,7 +1415,7 @@ body.inside-games-screen .target-cursor-wrapper { opacity: 0; }
   text-transform: uppercase;
   letter-spacing: 0.2em;
   color: var(--text-muted);
-  opacity: 0.6;
+  opacity: 0.85;
 }
 
 .meta-value {

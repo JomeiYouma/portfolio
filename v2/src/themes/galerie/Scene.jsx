@@ -278,8 +278,9 @@ const Picture = ({ src, fallback, width, height }) => {
   return (
     <mesh position={[0, 0, FRAME_DEPTH + 0.002]}>
       <planeGeometry args={[width, height]} />
-      {/* Unlit: the capture keeps its true colours */}
-      <meshBasicMaterial map={texture} color={texture ? '#ffffff' : '#e6e2d9'} />
+      {/* Unlit: the capture keeps its true colours. The key makes a new material when
+          the image arrives: one already drawn without a map would stay blank. */}
+      <meshBasicMaterial key={texture ? 'image' : 'blank'} map={texture} color={texture ? '#ffffff' : '#e6e2d9'} />
     </mesh>
   )
 }

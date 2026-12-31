@@ -7,6 +7,7 @@ import skills from '../../data/skills.json'
 import { useGitHub } from '../../hooks/useGitHub'
 import { useI18n } from '../../hooks/useI18n'
 import { asset } from '../../utils/asset'
+import NewTabHint from '../../components/NewTabHint'
 
 // The content of each room, as plain HTML. The same sheets are shown beside
 // the 3D wall when a room is entered and stacked down the page in plan view.
@@ -92,14 +93,13 @@ export const GamesSheet = ({ lang }) => {
               href={game.link}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${t('games.play')} : ${title} (${t('accessibility.opensNewTab')})`}
             >
               <span className="ga-work-shot">
                 <img src={asset(`assets/images/${game.image}`)} alt="" loading="lazy" decoding="async" />
               </span>
               <span className="ga-work-title">{title}</span>
               <span className="ga-work-text">{game.description[lang] || game.description.en}</span>
-              <span className="ga-work-meta">{game.tech} — {t('games.play')} <span aria-hidden="true">↗</span></span>
+              <span className="ga-work-meta">{game.tech} — {t('games.play')} <span aria-hidden="true">↗</span><NewTabHint /></span>
             </a>
           </li>
         )
@@ -178,7 +178,6 @@ export const ContactSheet = ({ lang, onOpenLegal }) => {
   const { t } = useI18n()
   const { repos, loading, error, contributions, contributionsError, graphScale, setGraphScale } = useGitHub()
   const period = PERIODS.find((p) => p.scale === graphScale) ?? PERIODS[0]
-  const newTab = t('accessibility.opensNewTab')
   const formatDate = (iso) =>
     new Date(iso).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 
@@ -196,13 +195,12 @@ export const ContactSheet = ({ lang, onOpenLegal }) => {
           <li key={link.href}>
             <a
               href={link.href}
-              {...(link.external
-                ? { target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${link.label}: ${link.value} — ${newTab}` }
-                : { 'aria-label': `${link.label}: ${link.value}` })}
+              {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
               <span className="ga-label">{link.label}</span>
               <span className="ga-contact-value">{link.value}</span>
               <span aria-hidden="true">{link.external ? '↗' : '→'}</span>
+              {link.external && <NewTabHint />}
             </a>
           </li>
         ))}
@@ -232,10 +230,11 @@ export const ContactSheet = ({ lang, onOpenLegal }) => {
           <ul className="ga-repos">
             {repos.map((repo) => (
               <li key={repo.id}>
-                <a href={repo.html_url} target="_blank" rel="noopener noreferrer" aria-label={`${repo.name} — ${newTab}`}>
+                <a href={repo.html_url} target="_blank" rel="noopener noreferrer">
                   <span className="ga-repo-name">{repo.name}</span>
                   <time dateTime={repo.updated_at}>{formatDate(repo.updated_at)}</time>
                   {repo.description && <span className="ga-repo-desc">{repo.description}</span>}
+                  <NewTabHint />
                 </a>
               </li>
             ))}

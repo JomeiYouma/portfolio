@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { THEMES, DEFAULT_THEME_ID } from '../themes/registry'
+import { forgetDeepLink } from '../utils/deepLink'
 
 // Same key as the inline bootstrap script in index.html
 const STORAGE_KEY = 'portfolio-theme'
@@ -27,6 +28,7 @@ export const useTheme = () => {
   }, [themeId])
 
   const cycleTheme = useCallback(() => {
+    forgetDeepLink()
     setThemeId((current) => {
       const index = THEMES.findIndex((theme) => theme.id === current)
       return THEMES[(index + 1) % THEMES.length].id

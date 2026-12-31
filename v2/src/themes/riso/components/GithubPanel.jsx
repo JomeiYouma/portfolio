@@ -3,6 +3,7 @@ import ContributionGraph from '../../../components/ContributionGraph'
 import '../../../components/GitHubActivity.css'
 import { useGitHub } from '../../../hooks/useGitHub'
 import { useI18n } from '../../../hooks/useI18n'
+import NewTabHint from '../../../components/NewTabHint'
 
 const PERIODS = [
   { scale: 'monthly', days: 30, label: 'contact.lastMonth', aria: 'contact.lastMonthAria' },
@@ -65,11 +66,11 @@ const GithubPanel = ({ lang }) => {
                   href={repo.html_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${repo.name} — ${t('accessibility.opensNewTab')}`}
                 >
                   <span className="rz-repo-name">{repo.name}</span>
                   <time className="rz-repo-date" dateTime={repo.updated_at}>{formatDate(repo.updated_at)}</time>
                   {repo.description && <span className="rz-repo-desc">{repo.description}</span>}
+                  <NewTabHint />
                 </a>
               </li>
             ))}

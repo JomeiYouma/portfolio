@@ -31,7 +31,7 @@ const Testimonials = () => {
                   <blockquote>{t(`testimonials.items.${key}.quote`)}</blockquote>
                 </div>
                 <div className="testimonial-author">
-                  <h4 className="author-name">{t(`testimonials.items.${key}.name`)}</h4>
+                  <p className="author-name">{t(`testimonials.items.${key}.name`)}</p>
                   <span className="author-role">{t(`testimonials.items.${key}.role`)}</span>
                 </div>
               </GlowCard>

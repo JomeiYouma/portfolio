@@ -14,6 +14,7 @@ import Services from './sections/Services'
 import Contact from './sections/Contact'
 import sections from '../../data/sections.json'
 import { useI18n } from '../../hooks/useI18n'
+import { getDeepLink } from '../../utils/deepLink'
 import { applyDitherVars } from './dither'
 import { RISO, RISO_AAA } from './palette'
 
@@ -33,6 +34,8 @@ const RisoTheme = ({ lang, contrastActive, onOpenQuote, onOpenLegal, controlsPro
     applyDitherVars(rootRef.current)
     // The neon theme may leave the document scrolled (its mobile layout)
     window.scrollTo(0, 0)
+    const index = getDeepLink()
+    if (index) document.getElementById(sections[index].id)?.scrollIntoView({ behavior: 'instant' })
   }, [])
 
   // The section crossing the middle of the viewport is the current one

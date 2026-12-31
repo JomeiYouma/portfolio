@@ -11,14 +11,16 @@ let sectionEls   = []
 const DURATION = 0.75
 const EASE     = 'power3.inOut'
 
+const pageOf = (index) => sectionEls[index]?.querySelector('.section-inner')
+
 // ─── Core snap ───────────────────────────────────────────────────────────────
-const goToIndex = (index, duration = DURATION) => {
+const goToIndex = (index, duration = DURATION, { keepPageScroll = false } = {}) => {
   if (isAnimating) return
   const clamped = Math.max(0, Math.min(index, sectionEls.length - 1))
   if (clamped === currentIndex && duration !== 0) return
 
-  // A page is always entered from its top, wherever it was left
-  if (clamped !== currentIndex) sectionEls[clamped]?.querySelector('.section-inner')?.scrollTo(0, 0)
+  // A page is entered from its top, wherever it was left, unless focus is further down
+  if (clamped !== currentIndex && !keepPageScroll) pageOf(clamped)?.scrollTo(0, 0)
 
   isAnimating  = true
   currentIndex = clamped
@@ -52,7 +54,7 @@ let lastPageScroll = -Infinity
 
 /** Scrolls the current section by `delta` px; false if there is nothing left that way */
 const scrollPage = (delta, behavior = 'instant') => {
-  const page = sectionEls[currentIndex]?.querySelector('.section-inner')
+  const page = pageOf(currentIndex)
   if (!page) return false
   const room = delta > 0 ? page.scrollHeight - page.clientHeight - page.scrollTop : page.scrollTop
   if (room <= 1) return false
@@ -119,6 +121,17 @@ const onKeyDown = (e) => {
   else if (e.key === 'End')  { e.preventDefault(); goToIndex(sectionEls.length - 1) }
 }
 
+// ─── Focus ────────────────────────────────────────────────────────────────────
+// Tab can reach a control of another page: the strip follows, at once if it was
+// already on its way somewhere
+const onFocusIn = (e) => {
+  const index = sectionEls.findIndex((el) => el.contains(e.target))
+  if (index === -1 || index === currentIndex) return
+  gsap.killTweensOf(document.querySelector('main'))
+  isAnimating = false
+  goToIndex(index, DURATION, { keepPageScroll: true })
+}
+
 // ─── Resize ───────────────────────────────────────────────────────────────────
 let resizeTimer = null
 const onResize = () => {
@@ -149,6 +162,7 @@ const enterHorizontal = () => {
   window.addEventListener('touchstart', onTouchStart, { passive: true })
   window.addEventListener('touchend',   onTouchEnd,   { passive: true })
   window.addEventListener('keydown',    onKeyDown)
+  window.addEventListener('focusin',    onFocusIn)
   window.addEventListener('resize',     onResize)
 
   return () => {
@@ -156,6 +170,7 @@ const enterHorizontal = () => {
     window.removeEventListener('touchstart', onTouchStart)
     window.removeEventListener('touchend',   onTouchEnd)
     window.removeEventListener('keydown',    onKeyDown)
+    window.removeEventListener('focusin',    onFocusIn)
     window.removeEventListener('resize',     onResize)
     clearTimeout(resizeTimer)
     // Kill any in-flight snap tween and reset transform so vertical mode starts clean.
@@ -207,6 +222,13 @@ export const scrollToSection = (id) => {
   const all   = Array.from(document.querySelectorAll('section[data-section]'))
   const index = all.findIndex((s) => s.id === id)
   if (index !== -1) goToIndex(index)
+}
+
+/** Same without the animation, for a page opened on one of its sections */
+export const jumpToSection = (id) => {
+  const el = document.getElementById(id)
+  if (currentMode === 'horizontal') goToIndex(sectionEls.indexOf(el), 0)
+  else el?.scrollIntoView({ behavior: 'instant', block: 'start' })
 }
 
 export const getCurrentSectionIndex = () => currentIndex

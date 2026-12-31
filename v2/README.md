@@ -1,44 +1,54 @@
-# Portfolio V2 - React + GSAP
+# Portfolio v2
 
-## Changements clefs
+The live version of the portfolio: a React 19 single-page site built with Vite and served by GitHub Pages under `/portfolio/`. The [root README](../README.md) describes what it shows and how it is deployed.
 
-### Esthétique conservée
-- **Polices**: Punc (YOUMA/CTA), Tektur (titres), Orbitron (body)
-- **Couleurs**: #24FBC5 (cyan accent), #090909 (dark), #FFFFFF (light), #231F20 (bg)
-- **Design**: Clip-path nav, cards sans border-radius, accents cyan sur bordures
+## Scripts
 
-### Navigation horizontale
-- Scroll horizontal fluide avec GSAP ScrollTrigger
-- Sections 100vw en rangée horizontale
-- Nav latérale avec clip-path original
-- ScrollProgress bar en haut
-- ScrollSpy pour section active
-
-### Projets
-- Grid vertical avec scroll interne (max-height: 60vh)
-- Données i18n (FR/EN) du projects.json V1
-- Images copiées depuis V1
-- Hover reveal des skills
-
-### Fonctionnalités migrées
-- **i18n**: Hook useI18n + bouton FR/ENG
-- **Contraste AAA**: Hook useContrast + bouton toggle
-- **GitHub**: Component GitHubRepos (fetch API)
-- **Traductions**: JSON V1 copié
-
-## Lancement
-
-```powershell
-cd v2
-npm run dev
+```bash
+npm install
+npm run dev                  # development server
+npm run build                # production build, then the prerender step
+npm run build:no-prerender   # production build only
+npm run preview              # serves dist/
+npm run lint
+npm run convert-images       # replaces the PNG images with WebP
+npm run make-textures        # regenerates the paper textures of Origami
 ```
 
-Serveur: http://localhost:5174/
+The prerender step opens the built page in a local Chrome or Chromium and saves the French markup into `dist/index.html`, for search engines. Set `CHROME_PATH` if no browser is found.
 
-## Prochaines étapes
+`scripts/import-mc-model.mjs` brings a Minecraft entity model into the Origami scene. Its usage is at the top of the file.
 
-1. Ajouter section GitHub avec GitHubRepos component
-2. Affiner animations GSAP (parallax, reveals)
-3. Responsive mobile (vertical scroll fallback)
-4. Perf optimizations (code splitting, lazy load)
-5. Remplacer placeholders contact/hero avec tes infos
+## Structure
+
+```
+src/App.jsx           shared state: language, contrast, theme, dialogs, opening sequence
+src/themes/           one folder per theme, listed in registry.js
+src/sections/         sections of the Neon theme
+src/components/       shared components (dialogs, display controls) and those of Neon
+src/intro/barillet/   opening sequence: a revolver whose chambers pick the theme
+src/animations/       horizontal strip of the Neon theme
+src/data/             content: translations, projects, games, skills, list of sections
+src/hooks/, utils/    language, contrast, theme, dialogs, GitHub data, performance check
+public/assets/        images, fonts, documents, icons
+```
+
+## Themes
+
+A theme owns its whole layout and navigation. The content is shared.
+
+| Theme | Layout |
+| --- | --- |
+| Neon (default) | Horizontal strip on a computer, vertical page on a phone. Windows too small for it get a notice with a button to the Riso theme |
+| Riso | Vertical page styled as a two-ink print |
+| Galerie | 3D rotunda with one room per section, or the same content as a plain page ("plan view") |
+| Origami | Paper map in 3D that unrolls with the scroll |
+
+To add one, create a component in `src/themes/<id>/`, scope its stylesheet to `html[data-theme="<id>"]` and add it to `registry.js`. The themes other than Neon are separate chunks, loaded on first use.
+
+## Behaviour worth knowing
+
+- `?intro=0` skips the opening sequence.
+- `#projects`, `#contact` and the other ids of `src/data/sections.json` open the page on that section, in every theme (`src/utils/deepLink.js`).
+- Every dialog goes through `useDialog`, which makes the page behind inert and handles focus and Escape. Dialogs must be portaled to `<body>`.
+- Modest machines and reduced-motion visitors get the `low-perf` class on `<html>` (`src/utils/perf.js`), which switches off the costly effects.

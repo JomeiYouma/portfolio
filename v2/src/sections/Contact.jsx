@@ -4,6 +4,7 @@ import GitHubActivity from '../components/GitHubActivity'
 import GlowCard from '../components/GlowCard'
 import LegalLinks from '../components/LegalLinks'
 import Reveal from '../components/Reveal'
+import NewTabHint from '../components/NewTabHint'
 
 const Contact = ({ onOpenLegal }) => {
   const { t } = useI18n()
@@ -14,7 +15,6 @@ const Contact = ({ onOpenLegal }) => {
     { href: 'https://github.com/JomeiYouma',                label: t('contact.github'),   value: 'github.com/JomeiYouma',        external: true },
     { href: 'https://open.spotify.com/playlist/36Y3M007cqXXTBsHUbCS4B', label: t('contact.spotify'), value: t('contact.spotifyValue'), external: true },
   ]
-  const newTab = t('accessibility.opensNewTab')
 
   return (
     <section id="contact" data-section className="section contact">
@@ -30,9 +30,7 @@ const Contact = ({ onOpenLegal }) => {
                 as="a"
                 className="contact-card cursor-target"
                 href={c.href}
-                {...(c.external
-                  ? { target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${c.label}: ${c.value} — ${newTab}` }
-                  : { 'aria-label': `${c.label}: ${c.value}` })}
+                {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 intensity={0.16}
                 size={260}
               >
@@ -41,6 +39,7 @@ const Contact = ({ onOpenLegal }) => {
                   <span className="card-value">{c.value}</span>
                 </div>
                 <span className="card-arrow" aria-hidden="true">❯</span>
+                {c.external && <NewTabHint />}
               </GlowCard>
             ))}
           </Reveal.Item>

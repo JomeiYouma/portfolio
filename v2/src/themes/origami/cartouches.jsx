@@ -9,6 +9,7 @@ import { useGitHub } from '../../hooks/useGitHub'
 import { useI18n } from '../../hooks/useI18n'
 import { asset } from '../../utils/asset'
 import { EMAIL, FEATURED, QUOTES, SERVICES } from './stations'
+import NewTabHint from '../../components/NewTabHint'
 
 // The content of each stop, as plain HTML: a paper cartouche laid over the
 // map in the 3D view, stacked down the page in map view. Every action a
@@ -135,7 +136,6 @@ export const GamesCartouche = ({ lang }) => {
               href={game.link}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${t('games.play')} : ${title} (${t('accessibility.opensNewTab')})`}
             >
               <span className="ori-work-shot">
                 <span className="ori-work-mount">
@@ -144,7 +144,7 @@ export const GamesCartouche = ({ lang }) => {
               </span>
               <span className="ori-work-title">{title}</span>
               <span className="ori-work-text">{game.description[lang] || game.description.en}</span>
-              <span className="ori-work-meta">{game.tech} — {t('games.play')} <span aria-hidden="true">↗</span></span>
+              <span className="ori-work-meta">{game.tech} — {t('games.play')} <span aria-hidden="true">↗</span><NewTabHint /></span>
             </a>
           </li>
         )
@@ -239,7 +239,6 @@ export const ContactCartouche = ({ lang, onOpenLegal }) => {
   const { t } = useI18n()
   const { repos, loading, error, contributions, contributionsError, graphScale, setGraphScale } = useGitHub()
   const period = PERIODS.find((p) => p.scale === graphScale) ?? PERIODS[0]
-  const newTab = t('accessibility.opensNewTab')
   const formatDate = (iso) =>
     new Date(iso).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 
@@ -257,13 +256,12 @@ export const ContactCartouche = ({ lang, onOpenLegal }) => {
           <li key={link.href}>
             <a
               href={link.href}
-              {...(link.external
-                ? { target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${link.label}: ${link.value} — ${newTab}` }
-                : { 'aria-label': `${link.label}: ${link.value}` })}
+              {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
               <span className="ori-label">{link.label}</span>
               <span className="ori-contact-value">{link.value}</span>
               <span aria-hidden="true">{link.external ? '↗' : '→'}</span>
+              {link.external && <NewTabHint />}
             </a>
           </li>
         ))}
@@ -293,10 +291,11 @@ export const ContactCartouche = ({ lang, onOpenLegal }) => {
           <ul className="ori-repos">
             {repos.map((repo) => (
               <li key={repo.id}>
-                <a href={repo.html_url} target="_blank" rel="noopener noreferrer" aria-label={`${repo.name} — ${newTab}`}>
+                <a href={repo.html_url} target="_blank" rel="noopener noreferrer">
                   <span className="ori-repo-name">{repo.name}</span>
                   <time dateTime={repo.updated_at}>{formatDate(repo.updated_at)}</time>
                   {repo.description && <span className="ori-repo-desc">{repo.description}</span>}
+                  <NewTabHint />
                 </a>
               </li>
             ))}
